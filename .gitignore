@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.cache/
+
+# Secrets and environments
+.env
+.env.*
+.venv/
+
+# Internal material (not published)
+docs/
+
+# OS and Office temp files
+.DS_Store
+Thumbs.db
+~$*
