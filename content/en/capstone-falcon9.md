@@ -42,4 +42,4 @@ The intervals overlap almost entirely.
 - **Reproducibility.** The decision tree uses randomness without a fixed seed; results may vary between runs.
 - **Different tables.** The course tables differ in size (90, 56, 101, 121 rows); each figure is cited with its table. In the 56-row table (the dashboard’s) overall success is 24/56 (42.9%); it is not mixed with the 60/90 of the 90-row table. The 90-row table merges CCAFS LC-40 and SLC-40 as “SLC 40”; the 56-row and SQL tables keep them separate.
 - **Scope.** A course project using IBM’s data and template. It does not reflect an engagement or a real decision.
-- **Code.** Notebooks and dashboard on GitHub: [link pending, see decision 1].
+- **Code.** Notebooks and dashboard on GitHub: [repository on GitHub](https://github.com/myriskexp/SpaceX-Falcon9-Capstone).

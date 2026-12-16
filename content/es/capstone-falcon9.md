@@ -42,4 +42,4 @@ Los intervalos se traslapan casi por completo.
 - **Reproducibilidad.** El árbol de decisión usa aleatoriedad sin semilla fija; el resultado puede variar entre corridas.
 - **Datos de otras fuentes.** Las tablas del curso tienen distinto tamaño (90, 56, 101, 121 filas); cada cifra se cita con su tabla. En la tabla de 56 (la del tablero) el éxito global es 24/56 (42,9 %); no se mezcla con el 60/90 de la tabla de 90. La tabla de 90 junta CCAFS LC-40 y SLC-40 como “SLC 40”; las de 56 y SQL las separan.
 - **Alcance.** Proyecto de curso con datos y plantilla de IBM. No refleja un encargo ni una decisión real.
-- **Código.** Notebooks y tablero en GitHub: [enlace pendiente, ver decisión 1].
+- **Código.** Notebooks y tablero en GitHub: [repositorio en GitHub](https://github.com/myriskexp/SpaceX-Falcon9-Capstone).
