@@ -18,7 +18,7 @@
 
 - **Datos.** 90 lanzamientos de Falcon 9 con 17 variables (sitio, órbita, carga, reutilización, patas, aletas, plataforma de aterrizaje, etc.). Fuente: API pública de SpaceX (v4), tomada de una copia estática de IBM porque el servicio en vivo no respondió (error 525), y tabla de lanzamientos de Wikipedia (revisión fija, 121 registros).
 - **Etiqueta.** Éxito = aterrizaje exitoso (en barco, plataforma terrestre u océano). Fracaso = aterrizaje fallido **o sin intento**. De los 30 lanzamientos con etiqueta 0, solo 9 son aterrizajes fallidos y 21 son sin intento o sin resultado: se mezclan dos cosas distintas y se declara como límite.
-- **Tendencia.** Ninguno de los seis primeros lanzamientos (de junio de 2010 a enero de 2014) tuvo aterrizaje exitoso; los primeros éxitos son los lanzamientos 7 y 8 (abril y julio de 2014). El primer aterrizaje exitoso en plataforma terrestre en la base de datos SQL es del 22-dic-2015. [Pendiente de David: tasa por año con el número de lanzamientos de cada año.]
+- **Tendencia.** Ninguno de los seis primeros lanzamientos (de junio de 2010 a enero de 2014) tuvo aterrizaje exitoso; los primeros éxitos son los lanzamientos 7 y 8 (abril y julio de 2014). El primer aterrizaje exitoso en plataforma terrestre en la base de datos SQL es del 22-dic-2015.
 - **Modelos.** Regresión logística, SVM, árbol de decisión y KNN, ajustados con validación cruzada de 10 pliegues sobre 72 lanzamientos, y evaluados en 18.
 
 | Modelo | Exactitud en prueba (n = 18) | Intervalo 95 % |

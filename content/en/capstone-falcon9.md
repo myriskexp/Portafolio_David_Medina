@@ -18,7 +18,7 @@
 
 - **Data.** 90 Falcon 9 launches with 17 variables (site, orbit, payload, reuse, legs, grid fins, landing pad, etc.). Source: the public SpaceX API (v4), taken from an IBM static copy because the live service did not respond (error 525), plus Wikipedia’s launch table (fixed revision, 121 records).
 - **Label.** Success = successful landing (drone ship, ground pad or ocean). Failure = failed landing **or no attempt**. Of the 30 launches labeled 0, only 9 are failed landings and 21 are no attempt or no result: two different things are mixed, and this is declared as a limit.
-- **Trend.** None of the first six launches (June 2010 to January 2014) had a successful landing; the first successes are launches 7 and 8 (April and July 2014). The first successful ground-pad landing in the SQL database is 22 Dec 2015. [Pending from David: rate by year with the number of launches per year.]
+- **Trend.** None of the first six launches (June 2010 to January 2014) had a successful landing; the first successes are launches 7 and 8 (April and July 2014). The first successful ground-pad landing in the SQL database is 22 Dec 2015.
 - **Models.** Logistic regression, SVM, decision tree and KNN, tuned with 10-fold cross-validation on 72 launches and evaluated on 18.
 
 | Model | Test accuracy (n = 18) | 95% interval |
