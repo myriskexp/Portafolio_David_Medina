@@ -10,6 +10,10 @@ export interface Project { slug: string; name: L<string>; href?: string }
 /* Resumen de una línea de cada ficha, redactado con myrisk-storytelling (sin cifras nuevas ni redondeos).
    Clave: "<idioma>/<slug>". */
 export const summaries: Record<string, string> = {
+  'es/estudio-celulares': 'Estudio de mercado de ejemplo, Market Intelligence.',
+  'es/analisis-competitivo-smartphones': 'Estudio de mercado de ejemplo, Market Intelligence.',
+  'en/estudio-celulares': 'Example market study, Market Intelligence.',
+  'en/analisis-competitivo-smartphones': 'Example market study, Market Intelligence.',
   'es/pet-shops': 'En Colombia las cuatro mayores cadenas suman entre 7% y 9% del gasto en mascotas; la ventaja está en la recompra recurrente, no en el número de tiendas ni en el precio.',
   'es/medicamentos': 'Caso ilustrativo. Licitar y aprobar en paralelo sube de 26% a 69% la probabilidad de terminar en 100 días, pero baja de 38% a 5% la de mantenerse en $20.000: hay que decidir qué meta flexibilizar.',
   'es/kmeans-candidatos': 'Los 10.348 candidatos forman 8 segmentos útiles para dirigir vacantes, pero 2.108 (20,4%) no se pueden leer porque dejaron vacía la experiencia: primero corregir el formulario.',
@@ -32,10 +36,18 @@ export const groups: Group[] = [
     name: { es: 'Market Intelligence', en: 'Market Intelligence' },
     projects: [
       { slug: 'pet-shops', name: { es: 'Pet shops', en: 'Pet shops' } },
-      /* EN PAUSA hasta que David decida sobre ZTE (los sitios destino nombran a ZTE y uno dice CONFIDENCIAL):
-      { slug: 'estudio-celulares', name: {...}, href: 'https://myriskexp.github.io/estudiomercado_TelefonosCelulares/' },
-      { slug: 'analisis-competitivo-smartphones', name: {...}, href: 'https://myriskexp.github.io/ZTE_Analisis_Competitivo_Dashboard/' },
-      */
+      /* Solo enlace, sin ficha. David confirmó (17-dic-2026) que la etiqueta CONFIDENCIAL y el nombre ZTE
+         no importan: los estudios se hicieron con datos de internet. */
+      {
+        slug: 'estudio-celulares',
+        name: { es: 'Estudio de mercado de celulares', en: 'Mobile phone market study' },
+        href: 'https://myriskexp.github.io/estudiomercado_TelefonosCelulares/',
+      },
+      {
+        slug: 'analisis-competitivo-smartphones',
+        name: { es: 'Análisis competitivo de smartphones', en: 'Smartphone competitive analysis' },
+        href: 'https://myriskexp.github.io/ZTE_Analisis_Competitivo_Dashboard/',
+      },
     ],
   },
   {
