@@ -1,0 +1,19 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { routes } from '../i18n/routes';
+import { ui } from '../i18n/projects';
+import type { Lang } from '../i18n/home';
+
+interface Props { lang: Lang; entry: CollectionEntry<'fichas'> }
+const { lang, entry } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { Content } = await render(entry);
+const title = (entry.body ?? '').split('\n')[0].replace(/^#\s*/, '');
+---
+<Base lang={lang} page="portfolio" title={title}>
+  <main class="page ficha">
+    <p><a href={`${base}/${routes.portfolio[lang]}`}>{ui[lang].back}</a></p>
+    <article class="prose"><Content /></article>
+  </main>
+</Base>

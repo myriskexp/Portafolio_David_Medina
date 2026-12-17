@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { routes, pageText } from '../i18n/routes';
+import { groups, ui } from '../i18n/projects';
+import type { Lang } from '../i18n/home';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const fichas = await getCollection('fichas');
+const headline = (slug: string) =>
+  (fichas.find((f) => f.id === `${lang}/${slug}`)?.body ?? '').split('\n')[0].replace(/^#\s*/, '');
+const t = pageText[lang].portfolio;
+---
+<Base lang={lang} page="portfolio" title={t.title}>
+  <main class="page">
+    <h1>{t.title}</h1>
+    <p class="intro-text">{ui[lang].portfolioIntro}</p>
+
+    {groups.map((g) => (
+      <section class="group" aria-labelledby={`g-${g.id}`}>
+        <h2 id={`g-${g.id}`}>{g.name[lang]}</h2>
+        <div class="cards">
+          {g.projects.map((p) => (
+            <article class="card">
+              <h3>{p.name[lang]}</h3>
+              <p>{headline(p.slug)}</p>
+              <a href={`${base}/${routes.portfolio[lang]}${p.slug}/`}>{ui[lang].read}</a>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>
+
+<style>
+  .intro-text { max-width: 62ch; }
+  .group { margin-top: 48px; }
+  .group h2 { color: var(--purple); font-size: 1.3rem; padding-bottom: 6px; border-bottom: 2px solid var(--orange); display: inline-block; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+  .card { background: var(--white); border: 1px solid #D9DEE4; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .card h3 { color: var(--blue); font-size: 1.15rem; }
+  .card p { margin: 0; font-size: .95rem; flex: 1; }
+  .card a { font-weight: 600; }
+</style>

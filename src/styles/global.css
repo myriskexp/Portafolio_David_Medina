@@ -31,6 +31,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outlin
 .page { max-width: 1100px; margin: 0 auto; padding: 140px clamp(16px, 6vw, 80px) 80px; min-height: 80vh; }
 .page h1 { color: var(--blue); font-size: clamp(2rem, 4vw, 3rem); }
 .page p { margin-top: 16px; }
+.prose { max-width: 78ch; margin-top: 16px; }
+.prose h1 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; margin-bottom: 20px; }
+.prose h2 { color: var(--purple); margin-top: 36px; font-size: 1.35rem; }
+.prose h3 { color: var(--blue); margin-top: 24px; font-size: 1.1rem; }
+.prose p, .prose ul, .prose ol { margin-top: 12px; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li { margin-top: 4px; }
+.prose table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: .92rem; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid #D9DEE4; padding: 6px 10px; text-align: left; vertical-align: top; }
+.prose th { background: var(--white); color: var(--blue); }
+.prose code { background: var(--white); padding: 1px 5px; border-radius: 3px; }
 .lang { display: flex; gap: 4px; }
 .lang > * {
   border: 1px solid var(--blue); border-radius: 4px;
