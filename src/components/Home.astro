@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Compass from './Compass.astro';
+import { home, type Lang } from '../i18n/home';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = home[lang];
+---
+<Base lang={lang}>
+  <main>
+    <section class="intro">
+      <h1>{t.hero}</h1>
+      <p><span class="todo">{t.sub}</span></p>
+      <p class="hint">{t.hint}</p>
+    </section>
+
+    <Compass lang={lang} />
+
+    <section class="after">
+      <h2>{t.after}</h2>
+      <p><span class="todo">{t.afterText}</span></p>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,183 @@
+---
+import { home, type Lang } from '../i18n/home';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = home[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const FRAMES = 97;
+
+/* Geometría en el cuadro de 1280x720 (mismo orden que t.parts).
+   ax, ay: punto de la pieza · ly: altura de la etiqueta · at: progreso de scroll en que aparece. */
+const geo = [
+  { side: 'left',  ax: 590, ay: 95,  ly: 95,  at: 0.50 }, // Cumplimiento: tapa
+  { side: 'right', ax: 700, ay: 225, ly: 215, at: 0.56 }, // Salida: domo
+  { side: 'left',  ax: 590, ay: 335, ly: 300, at: 0.62 }, // Umbral: rosa con grados
+  { side: 'right', ax: 680, ay: 385, ly: 360, at: 0.68 }, // Incertidumbres: núcleo con aguja
+  { side: 'left',  ax: 440, ay: 432, ly: 440, at: 0.74 }, // Método: perillas de ajuste
+  { side: 'right', ax: 720, ay: 560, ly: 540, at: 0.80 }, // Opciones: anillo del cardán
+  { side: 'left',  ax: 545, ay: 650, ly: 640, at: 0.86 }, // Decisión: soporte en U
+];
+const parts = t.parts.map((p, i) => ({ ...p, ...geo[i], n: i + 1 }));
+---
+<section class="sequence" id="seq" data-frames={FRAMES} data-src={`${base}/brujula/frames/`}
+         data-at={parts.map((p) => p.at).join(',')}>
+  <div class="sticky">
+    <div class="stage">
+      <canvas id="cv" role="img" aria-label={t.compassLabel}></canvas>
+
+      <svg class="lines" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+        {parts.map((p) => (
+          <>
+            <line data-part={p.n} x1={p.side === 'left' ? 345 : 935} y1={p.ly} x2={p.ax} y2={p.ay} />
+            <circle data-part={p.n} cx={p.ax} cy={p.ay} r="4.5" />
+          </>
+        ))}
+      </svg>
+
+      {parts.map((p) => (
+        <div class={`label ${p.side}`} data-part={p.n} style={`top:${(p.ly / 720) * 100}%`}>
+          <h3><span>{p.n}</span>{p.name}</h3>
+          <p>{p.text}</p>
+        </div>
+      ))}
+
+      {parts.map((p) => (
+        <span class="pin" data-part={p.n} aria-hidden="true"
+              style={`--pl:${((p.ax - 352) / 576) * 100}%;--pt:${(p.ay / 720) * 100}%`}>{p.n}</span>
+      ))}
+    </div>
+
+    <ol class="legend" aria-label={t.compassLabel}>
+      {parts.map((p) => <li data-part={p.n}><i>{p.n}</i> <b>{p.name}</b></li>)}
+    </ol>
+  </div>
+</section>
+
+<div class="loader" id="loader" aria-hidden="true"></div>
+
+<style>
+  .sequence { height: 300vh; position: relative; }
+  .sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; container-type: inline-size; }
+  canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%);
+            mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%);
+  }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .lines line { stroke: var(--orange); stroke-width: 1.4; opacity: 0; transition: opacity .4s; }
+  .lines circle { fill: var(--orange); opacity: 0; transition: opacity .4s; }
+  .lines line.on, .lines circle.on { opacity: 1; }
+
+  .label { position: absolute; width: 23%; opacity: 0; transform: translateY(-50%); transition: opacity .4s; }
+  .label.on { opacity: 1; }
+  .label.left { left: 3%; text-align: right; }
+  .label.right { right: 3%; text-align: left; }
+  .label h3 { color: var(--blue); font-size: clamp(13px, 1.7cqw, 22px); line-height: 1.2; }
+  .label h3 span { color: var(--purple); margin-right: .4em; }
+  .label p { font-size: clamp(11.5px, 1.25cqw, 16px); margin-top: 2px; }
+
+  .pin, .legend { display: none; }
+
+  .loader { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--orange); width: 0; z-index: 30; transition: width .2s, opacity .4s; }
+
+  @media (max-width: 760px) {
+    .label, .lines { display: none; }
+    .sticky { flex-direction: column; gap: 10px; padding-top: 60px; }
+    .stage { width: min(100vw, calc(62vh * 4 / 5)); aspect-ratio: 4 / 5; }
+    .pin {
+      display: flex; position: absolute; left: var(--pl); top: var(--pt);
+      width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
+      background: var(--orange); color: var(--ink); font: 700 11px system-ui;
+      align-items: center; justify-content: center; opacity: 0; transition: opacity .4s;
+    }
+    .pin.on { opacity: 1; }
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; list-style: none; width: 100%; padding: 0 16px; font-size: .82rem; }
+    .legend li { opacity: 0; transition: opacity .4s; }
+    .legend li.on { opacity: 1; }
+    .legend b { color: var(--blue); }
+    .legend i { font-style: normal; color: var(--purple); font-weight: 700; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .label, .lines line, .lines circle, .legend li, .pin { transition: none; }
+  }
+</style>
+
+<script>
+  const seq = document.getElementById('seq') as HTMLElement;
+  const cv = document.getElementById('cv') as HTMLCanvasElement;
+  const loader = document.getElementById('loader') as HTMLElement;
+  const ctx = cv.getContext('2d')!;
+
+  const FRAMES = Number(seq.dataset.frames);
+  const SRC = (i: number) => `${seq.dataset.src}f${String(i).padStart(3, '0')}.webp`;
+  const at = seq.dataset.at!.split(',').map(Number);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const imgs: HTMLImageElement[] = [];
+  let loaded = 0, current = 1, ticking = false;
+
+  function draw(n: number) {
+    let i = n;
+    while (i > 1 && !(imgs[i]?.complete && imgs[i].naturalWidth)) i--;
+    const im = imgs[i];
+    if (!im || !im.naturalWidth) return;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const ar = cv.width / cv.height;
+    if (ar < 1.2) { // móvil: recorta el centro del cuadro
+      const sh = im.naturalHeight, sw = sh * ar, sx = (im.naturalWidth - sw) / 2;
+      ctx.drawImage(im, sx, 0, sw, sh, 0, 0, cv.width, cv.height);
+    } else {
+      ctx.drawImage(im, 0, 0, cv.width, cv.height);
+    }
+  }
+
+  function size() {
+    const r = cv.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(r.width * dpr);
+    cv.height = Math.round(r.height * dpr);
+    draw(current);
+  }
+
+  function load(i: number) {
+    return new Promise<void>((res) => {
+      const im = new Image();
+      im.onload = im.onerror = () => {
+        loaded++;
+        loader.style.width = (loaded / FRAMES) * 100 + '%';
+        if (i === 1) draw(1);
+        res();
+      };
+      im.src = SRC(i);
+      imgs[i] = im;
+    });
+  }
+
+  (async () => {
+    await load(1);
+    for (let i = 2; i <= FRAMES; i++) await load(i);
+    setTimeout(() => (loader.style.opacity = '0'), 400);
+  })();
+
+  function update() {
+    ticking = false;
+    const r = seq.getBoundingClientRect();
+    const max = seq.offsetHeight - innerHeight;
+    const p = reduce ? 1 : Math.min(Math.max(-r.top / max, 0), 1);
+    const f = Math.min(FRAMES, Math.floor(p * (FRAMES - 1)) + 1);
+    if (f !== current) { current = f; draw(f); }
+    at.forEach((threshold, idx) => {
+      const on = p >= threshold;
+      seq.querySelectorAll(`[data-part="${idx + 1}"]`).forEach((el) => el.classList.toggle('on', on));
+    });
+  }
+
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', () => { size(); update(); });
+  size();
+  update();
+</script>

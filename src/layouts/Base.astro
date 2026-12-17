@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import { home, type Lang } from '../i18n/home';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = home[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const other = t.otherLang;
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <link rel="icon" href={`${base}/logo.png`} />
+    <link rel="alternate" hreflang={other.code} href={`${base}/${other.code}/`} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href={`${base}/${lang}/`} class="logo-link">
+        <img src={`${base}/logo.png`} alt={t.siteTitle} width="700" height="263" />
+      </a>
+      <nav class="lang" aria-label="Idioma / Language">
+        <span aria-current="true">{lang.toUpperCase()}</span>
+        <a href={`${base}/${other.code}/`} hreflang={other.code}>{other.label}</a>
+      </nav>
+    </header>
+    <slot />
+  </body>
+</html>
