@@ -7,7 +7,7 @@ export interface HomeText {
   title: string;
   siteTitle: string;
   hero: string;
-  sub: string;       // marcador: pendiente de aprobación
+  sub: string;       // aprobado por David
   hint: string;
   compassLabel: string;
   after: string;
@@ -44,7 +44,7 @@ export const home: Record<Lang, HomeText> = {
     title: 'David Medina · Portfolio',
     siteTitle: 'David Medina',
     hero: 'Risk decisions backed by evidence, explained for the people who decide.',
-    sub: "A risk that isn't quantified is an opinion, and an opinion can't be planned or budgeted.", // traducción propuesta, pendiente de aprobación de David
+    sub: "A risk that isn't quantified is an opinion, and an opinion can't be planned or budgeted.", // traducción aprobada por David (17-dic-2026)
     hint: 'Scroll to open the compass',
     compassLabel: 'Marine compass that comes apart into seven components',
     after: 'Each part is a question a good decision answers.',
