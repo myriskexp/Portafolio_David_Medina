@@ -1,0 +1,50 @@
+---
+import type { Lang } from '../i18n/home';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const VIDEO_ID = 'sz2eSbsE9xo';
+const text = {
+  es: { heading: 'Decisiones bajo incertidumbre', play: 'Ver el vídeo (4:02)', note: 'Se carga desde YouTube solo cuando lo reproduces.', title: 'Vídeo de David Medina sobre decisiones bajo incertidumbre' },
+  en: { heading: 'Decisions under uncertainty', play: 'Watch the video (4:02)', note: 'Loads from YouTube only when you play it.', title: 'David Medina video on decisions under uncertainty' },
+}[lang];
+---
+<section class="video" aria-labelledby="video-h">
+  <h2 id="video-h">{text.heading}</h2>
+  <div class="frame" data-id={VIDEO_ID} data-title={text.title}>
+    <button type="button" class="play">
+      <span class="icon" aria-hidden="true">▶</span>
+      <span>{text.play}</span>
+    </button>
+  </div>
+  <p class="note">{text.note}</p>
+</section>
+
+<style>
+  .video { max-width: 900px; margin: 0 auto; padding: 72px clamp(16px, 6vw, 40px); text-align: center; }
+  h2 { color: var(--blue); font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 24px; }
+  .frame { position: relative; aspect-ratio: 16 / 9; background: var(--white); border: 1px solid #D9DEE4; border-radius: 8px; overflow: hidden; }
+  .frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .play {
+    position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; gap: 12px;
+    align-items: center; justify-content: center; border: 0; background: transparent;
+    color: var(--blue); font: 600 1.1rem system-ui; cursor: pointer;
+  }
+  .icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--orange); color: var(--ink); font-size: 24px; }
+  .note { margin-top: 10px; font-size: .85rem; color: var(--muted); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.video .frame').forEach((frame) => {
+    frame.querySelector('.play')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${frame.dataset.id}?autoplay=1&rel=0`;
+      f.title = frame.dataset.title ?? '';
+      f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.replaceChildren(f);
+    });
+  });
+</script>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Compass from './Compass.astro';
+import Video from './Video.astro';
 import { home, type Lang } from '../i18n/home';
 
 interface Props { lang: Lang }
@@ -16,6 +17,8 @@ const t = home[lang];
     </section>
 
     <Compass lang={lang} />
+
+    <Video lang={lang} />
 
     <section class="after">
       <h2>{t.after}</h2>
