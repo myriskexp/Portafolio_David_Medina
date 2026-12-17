@@ -23,7 +23,7 @@ export const home: Record<Lang, HomeText> = {
     title: 'David Medina · Portafolio',
     siteTitle: 'David Medina',
     hero: 'Decisiones de riesgo con evidencia, explicadas para quien decide.',
-    sub: '[Frase de posicionamiento pendiente de aprobación]',
+    sub: 'Un riesgo que no se cuantifica es una opinión, y una opinión no se puede planificar ni presupuestar.',
     hint: 'Desplázate para abrir la brújula',
     compassLabel: 'Brújula náutica que se desarma en siete componentes',
     after: 'Cada pieza es una pregunta que una buena decisión responde.',
@@ -44,7 +44,7 @@ export const home: Record<Lang, HomeText> = {
     title: 'David Medina · Portfolio',
     siteTitle: 'David Medina',
     hero: 'Risk decisions backed by evidence, explained for the people who decide.',
-    sub: '[Positioning line pending approval]',
+    sub: "A risk that isn't quantified is an opinion, and an opinion can't be planned or budgeted.", // traducción propuesta, pendiente de aprobación de David
     hint: 'Scroll to open the compass',
     compassLabel: 'Marine compass that comes apart into seven components',
     after: 'Each part is a question a good decision answers.',
