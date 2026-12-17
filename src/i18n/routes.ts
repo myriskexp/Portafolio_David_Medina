@@ -16,11 +16,11 @@ export const nav: Record<Lang, { about: string; portfolio: string; menu: string 
 
 export const pageText: Record<Lang, Record<'about' | 'portfolio', { title: string; todo: string }>> = {
   es: {
-    about: { title: 'Sobre mí', todo: '[Contenido pendiente: se define con David, sin transcribir el CV]' },
+    about: { title: 'Sobre mí', todo: '[Texto provisional: David lo reemplazará con su contenido]' },
     portfolio: { title: 'Portafolio', todo: '[Pendiente: agrupación de proyectos por producto]' },
   },
   en: {
-    about: { title: 'About me', todo: '[Content pending: to be defined with David, without transcribing the CV]' },
+    about: { title: 'About me', todo: '[Provisional text: David will replace it with his own content]' },
     portfolio: { title: 'Portfolio', todo: '[Pending: projects grouped by product]' },
   },
 };
