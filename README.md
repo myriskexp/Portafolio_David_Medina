@@ -1,3 +1,10 @@
+<h1 align="center"><a href="https://myriskexp.github.io/Portafolio_David_Medina/">Ver el sitio · Visit the site</a></h1>
+
+<p align="center"><a href="https://myriskexp.github.io/Portafolio_David_Medina/es/"><b>Español</b></a> &nbsp;|&nbsp; <a href="https://myriskexp.github.io/Portafolio_David_Medina/en/"><b>English</b></a></p>
+
+<p align="center">https://myriskexp.github.io/Portafolio_David_Medina/</p>
+
+---
 # MyRiskExp Portfolio / Portafolio MyRiskExp
 
 **EN** Bilingual (EN/ES) portfolio site of risk analysis and data projects by David Medina Gutiérrez, published on GitHub Pages (myriskexp.github.io/Portafolio_David_Medina). Code and technical details live in each project's own repository.
