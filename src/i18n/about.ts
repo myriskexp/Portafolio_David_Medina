@@ -14,3 +14,15 @@ export const portrait: Record<Lang, string> = {
   es: 'Retrato de David Medina',
   en: 'Portrait of David Medina',
 };
+
+/* Contacto publicado por decisión de David (18-dic-2026). Sin teléfono. El correo va partido para que no aparezca
+   completo en el HTML estático; un script lo arma al cargar. */
+export const contact = {
+  user: 'davidamedinag',
+  domain: 'gmail.com',
+  linkedin: 'https://www.linkedin.com/in/davidamedinag/',
+  text: {
+    es: { heading: 'Contacto', email: 'Correo', plain: 'davidamedinag [arroba] gmail.com', linkedin: 'LinkedIn', newTab: '(nueva pestaña)' },
+    en: { heading: 'Contact', email: 'Email', plain: 'davidamedinag [at] gmail.com', linkedin: 'LinkedIn', newTab: '(new tab)' },
+  } as Record<Lang, { heading: string; email: string; plain: string; linkedin: string; newTab: string }>,
+};
