@@ -75,12 +75,13 @@ export const groups: Group[] = [
   },
 ];
 
-export const ui: L<{ draft: string; read: string; open: string; back: string; portfolioIntro: string }> = {
+export const ui: L<{ draft: string; read: string; open: string; back: string; portfolioIntro: string; thesis: string }> = {
   es: {
     draft: 'Agrupación definida por David; los nombres de los proyectos deben coincidir con los del CV y LinkedIn.',
     read: 'Leer la ficha',
     open: 'Abrir el estudio ↗',
     back: '← Volver al portafolio',
+    thesis: 'Un riesgo que no se cuantifica es una opinión, y una opinión no se puede planificar ni presupuestar.',
     portfolioIntro: 'Cada proyecto tiene una ficha ejecutiva: la decisión, la evidencia y los límites del análisis. El código y los detalles técnicos están en GitHub.',
   },
   en: {
@@ -88,6 +89,7 @@ export const ui: L<{ draft: string; read: string; open: string; back: string; po
     read: 'Read the brief',
     open: 'Open the study ↗',
     back: '← Back to portfolio',
+    thesis: "A risk that isn't quantified is an opinion, and an opinion can't be planned or budgeted.",
     portfolioIntro: 'Each project has an executive brief: the decision, the evidence and the limits of the analysis. Code and technical details are on GitHub.',
   },
 };

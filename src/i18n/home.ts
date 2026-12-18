@@ -27,7 +27,7 @@ export const home: Record<Lang, HomeText> = {
     hint: 'Desplázate para abrir la brújula',
     compassLabel: 'Brújula náutica que se desarma en siete componentes',
     after: 'Cada pieza es una pregunta que una buena decisión responde.',
-    afterText: 'Un riesgo que no se cuantifica es una opinión, y una opinión no se puede planificar ni presupuestar.',
+    afterText: 'Decidir con riesgos analizados y datos claros antes de decidir: una brújula en medio de la incertidumbre.',
     otherLang: { code: 'en', label: 'EN' },
     parts: [
       { name: 'Cumplimiento', text: 'El 10 % del esfuerzo: un registro mínimo, rápido y limpio.' },
@@ -48,7 +48,7 @@ export const home: Record<Lang, HomeText> = {
     hint: 'Scroll to open the compass',
     compassLabel: 'Marine compass that comes apart into seven components',
     after: 'Each part is a question a good decision answers.',
-    afterText: "A risk that isn't quantified is an opinion, and an opinion can't be planned or budgeted.", // traducción aprobada por David (17-dic-2026)
+    afterText: 'Decide with analyzed risks and clear data before you decide: a compass in the midst of uncertainty.', // EN redactado por Claude a partir del ES aprobado; pendiente de visto bueno
     otherLang: { code: 'es', label: 'ES' },
     parts: [
       { name: 'Compliance', text: '10% of the effort: a minimal, quick, clean record.' },
