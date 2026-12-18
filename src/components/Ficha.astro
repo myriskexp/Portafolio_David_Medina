@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import KmeansChart from './KmeansChart.astro';
 import MedicamentosChart from './MedicamentosChart.astro';
+import FichaCharts from './charts/FichaCharts.astro';
 import { routes } from '../i18n/routes';
 import { ui } from '../i18n/projects';
 import type { Lang } from '../i18n/home';
@@ -19,12 +20,33 @@ const title = (entry.body ?? '').split('\n')[0].replace(/^#\s*/, '');
     <article class="prose" data-ficha><Content /></article>
     {entry.id.endsWith('kmeans-candidatos') && <div data-chart-slot><KmeansChart lang={lang} /></div>}
     {entry.id.endsWith('medicamentos') && <div data-chart-slot><MedicamentosChart lang={lang} /></div>}
+    <div data-chart-extra><FichaCharts lang={lang} slug={entry.id.split('/')[1]} /></div>
   </main>
 </Base>
 
 <script>
-  /* Sin JavaScript el gráfico queda al final de la ficha; con JavaScript sube bajo el título-insight. */
+  /* Sin JavaScript los gráficos quedan al final de la ficha. Con JavaScript: el principal sube bajo el título-insight
+     y los demás se colocan después del resumen ejecutivo (antes del segundo encabezado). */
   const slot = document.querySelector('[data-chart-slot]');
   const h1 = document.querySelector('[data-ficha] h1');
   if (slot && h1) h1.after(...Array.from(slot.childNodes));
+  const extra = document.querySelector<HTMLElement>('[data-chart-extra]');
+  const heads = document.querySelectorAll('[data-ficha] h2, [data-ficha] h3');
+  if (extra && extra.children.length && heads[1]) heads[1].before(...Array.from(extra.children));
+
+  /* Cuadro de información compartido para las gráficas (.vz): ratón, teclado y toque. */
+  const tip = document.createElement('div');
+  tip.className = 'vz-tip'; tip.hidden = true; tip.setAttribute('role', 'status');
+  document.body.append(tip);
+  const place = (x: number, y: number) => {
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - w - 8))}px`;
+    tip.style.top = `${y + 18 + h > innerHeight ? Math.max(8, y - h - 12) : y + 18}px`;
+  };
+  const show = (el: Element, x: number, y: number) => { tip.textContent = (el as HTMLElement).dataset.tip ?? ''; tip.hidden = false; place(x, y); };
+  document.addEventListener('pointerover', (e) => { const el = (e.target as Element).closest?.('.vz [data-tip]'); if (el) show(el, e.clientX, e.clientY); });
+  document.addEventListener('pointermove', (e) => { if (!tip.hidden && (e.target as Element).closest?.('.vz [data-tip]')) place(e.clientX, e.clientY); });
+  document.addEventListener('pointerout', (e) => { if ((e.target as Element).closest?.('.vz [data-tip]')) tip.hidden = true; });
+  document.addEventListener('focusin', (e) => { const el = (e.target as Element).closest?.('.vz [data-tip]'); if (el) { const r = el.getBoundingClientRect(); show(el, r.left, r.bottom - 14); } });
+  document.addEventListener('focusout', () => { tip.hidden = true; });
 </script>

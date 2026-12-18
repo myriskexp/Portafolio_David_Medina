@@ -23,6 +23,9 @@ const PAGES = [
   { lang: 'en', path: 'en/portfolio/', name: 'portfolio EN', other: 'es/portafolio/' },
   { lang: 'es', path: 'es/portafolio/kmeans-candidatos/', name: 'ficha k-means ES' },
   { lang: 'es', path: 'es/portafolio/medicamentos/', name: 'ficha medicamentos ES' },
+  { lang: 'en', path: 'en/portfolio/medicamentos/', name: 'ficha medicamentos EN (charts)' },
+  { lang: 'es', path: 'es/portafolio/capstone-falcon9/', name: 'ficha SpaceX ES (charts)' },
+  { lang: 'en', path: 'en/portfolio/pet-shops/', name: 'ficha pet shops EN (charts)' },
   { lang: 'es', path: 'es/portafolio/estudio-celulares/', name: 'ficha celulares ES' },
   { lang: 'en', path: 'en/portfolio/analisis-competitivo-smartphones/', name: 'ficha competitive EN' },
 ];

@@ -1,0 +1,22 @@
+---
+interface Props { title: string; sub: string; note: string; cols: { label: string; unit: string }[]; rows: { label: string; sub: string; cells: number[]; norm: number[]; txt: string[] }[]; corner: string; legendLo: string; legendHi: string }
+const { title, sub, note, cols, rows, corner, legendLo, legendHi } = Astro.props;
+---
+<figure class="vz heat">
+  <figcaption><strong>{title}</strong><span>{sub}</span></figcaption>
+  <div class="hwrap">
+    <table>
+      <thead><tr><th scope="col">{corner}</th>{cols.map((c) => <th scope="col">{c.label}<small>{c.unit}</small></th>)}</tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.label}<small>{r.sub}</small></th>
+            {r.txt.map((t, i) => <td style={`--a:${(0.06 + r.norm[i] * 0.54).toFixed(2)}`} data-tip={`${r.label}\n${cols[i].label}: ${t} ${cols[i].unit}`} tabindex="0">{t}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="bkey"><span class="hscale">{legendLo}<i></i>{legendHi}</span></p>
+  <p class="note">{note}</p>
+</figure>

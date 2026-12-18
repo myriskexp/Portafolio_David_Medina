@@ -1,0 +1,39 @@
+---
+import type { Lang } from '../../i18n/home';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const url = `https://myriskexp.github.io/K-means_analysis_candidates/${lang === 'es' ? 'pca_3d.html' : 'pca_3d_en.html'}`;
+const t = {
+  es: { title: 'Mapa 3D de los 8 segmentos: los grupos se ven, pero se solapan',
+        sub: 'Cada punto es un candidato anónimo, ubicado según sus respuestas resumidas en tres ejes; el color indica a cuál de los 8 segmentos pertenece. Arrastra para girarlo.',
+        btn: 'Ver el mapa 3D (5 MB)', loading: 'Cargando…', open: 'Abrir en una pestaña nueva', frame: 'Mapa 3D interactivo de los segmentos de candidatos',
+        note: 'Los ejes (PC1 a PC3) son combinaciones de variables sin unidades: sirven para ver la forma de los segmentos, no para identificar a nadie. Al pasar el cursor solo aparecen el segmento y las coordenadas. Que dos grupos se vean cerca confirma que se solapan: es una tipología útil, no grupos nítidamente separados. Fuente: 10.348 candidatos seudonimizados de un mes de 2025; solo se publica este resultado agregado.' },
+  en: { title: '3D map of the 8 segments: groups are visible, but they overlap',
+        sub: 'Each point is an anonymous candidate, placed according to their summarized answers on three axes; the colour shows which of the 8 segments they belong to. Drag to rotate.',
+        btn: 'Show the 3D map (5 MB)', loading: 'Loading…', open: 'Open in a new tab', frame: 'Interactive 3D map of the candidate segments',
+        note: 'The axes (PC1 to PC3) are unitless combinations of variables: they show the shape of the segments, not who anyone is. Hovering shows only the segment and the coordinates. Groups that sit close together confirm that they overlap: it is a useful typology, not sharply separated groups. Source: 10,348 pseudonymized candidates from one month of 2025; only this aggregate result is published.' },
+}[lang];
+---
+<figure class="vz" data-embed>
+  <figcaption><strong>{t.title}</strong><span>{t.sub}</span></figcaption>
+  <div class="embed">
+    <div class="embed-actions">
+      <button class="btn" type="button" data-src={url} data-loading={t.loading} data-frame={t.frame}>{t.btn}</button>
+      <a href={url} target="_blank" rel="noopener noreferrer">{t.open}</a>
+    </div>
+  </div>
+  <p class="note">{t.note}</p>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-embed]').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('.btn')!;
+    btn.addEventListener('click', () => {
+      btn.disabled = true; btn.textContent = btn.dataset.loading ?? '';
+      const box = root.querySelector<HTMLElement>('.embed')!;
+      const f = document.createElement('iframe');
+      f.title = btn.dataset.frame ?? ''; f.loading = 'lazy'; f.src = btn.dataset.src ?? '';
+      f.addEventListener('load', () => btn.remove());
+      box.append(f);
+    });
+  });
+</script>
