@@ -1,0 +1,21 @@
+---
+import { bio, portrait } from '../i18n/about';
+import type { Lang } from '../i18n/home';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="grid">
+  <img src={`${base}/david-medina.webp`} alt={portrait[lang]} width="320" height="320" />
+  <div>
+    {bio[lang].map((p) => <p>{p}</p>)}
+  </div>
+</div>
+
+<style>
+  .grid { display: grid; grid-template-columns: 320px 1fr; gap: 32px; align-items: start; margin-top: 24px; }
+  img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #D9DEE4; }
+  p { max-width: 62ch; margin-top: 0; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } img { max-width: 260px; } }
+</style>

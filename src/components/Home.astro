@@ -2,11 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Compass from './Compass.astro';
 import Video from './Video.astro';
+import AboutBlock from './AboutBlock.astro';
+import PortfolioCards from './PortfolioCards.astro';
 import { home, type Lang } from '../i18n/home';
+import { routes, nav } from '../i18n/routes';
+import { ui } from '../i18n/projects';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = home[lang];
+const n = nav[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const more = {
+  es: { about: 'Ver la página completa de Sobre mí', portfolio: 'Ver la página completa del portafolio' },
+  en: { about: 'See the full About me page', portfolio: 'See the full portfolio page' },
+}[lang];
 ---
 <Base lang={lang}>
   <main>
@@ -24,5 +34,26 @@ const t = home[lang];
       <h2>{t.after}</h2>
       <p class="lead">{t.afterText}</p>
     </section>
+
+    <section class="home-section" id="sobre-mi" aria-labelledby="home-about">
+      <h2 id="home-about">{n.about}</h2>
+      <AboutBlock lang={lang} />
+      <a class="more" href={`${base}/${routes.about[lang]}`}>{more.about}</a>
+    </section>
+
+    <section class="home-section alt" id="portafolio" aria-labelledby="home-portfolio">
+      <h2 id="home-portfolio">{n.portfolio}</h2>
+      <p class="thesis">{ui[lang].thesis}</p>
+      <PortfolioCards lang={lang} level="h3" />
+      <a class="more" href={`${base}/${routes.portfolio[lang]}`}>{more.portfolio}</a>
+    </section>
   </main>
 </Base>
+
+<style>
+  .home-section { max-width: 1100px; margin: 0 auto; padding: 80px clamp(16px, 6vw, 80px); scroll-margin-top: 68px; }
+  .home-section.alt { padding-top: 40px; }
+  .home-section h2 { color: var(--blue); font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
+  .thesis { font-size: 1.2rem; font-weight: 600; color: var(--ink); border-left: 4px solid var(--orange); padding-left: 14px; max-width: 62ch; margin: 16px 0 0; }
+  .more { display: inline-block; margin-top: 32px; font-weight: 600; }
+</style>

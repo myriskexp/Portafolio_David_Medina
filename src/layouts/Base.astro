@@ -32,8 +32,8 @@ const other = t.otherLang;
         <img src={`${base}/logo.png`} alt={t.siteTitle} width="700" height="263" />
       </a>
       <nav class="main-nav" aria-label={n.menu}>
-        <a href={href('about', lang)} aria-current={page === 'about' ? 'page' : undefined}>{n.about}</a>
-        <a href={href('portfolio', lang)} aria-current={page === 'portfolio' ? 'page' : undefined}>{n.portfolio}</a>
+        <a href={page === 'home' ? '#sobre-mi' : href('about', lang)} aria-current={page === 'about' ? 'page' : undefined}>{n.about}</a>
+        <a href={page === 'home' ? '#portafolio' : href('portfolio', lang)} aria-current={page === 'portfolio' ? 'page' : undefined}>{n.portfolio}</a>
       </nav>
       <nav class="lang" aria-label="Idioma / Language">
         <span aria-current="true">{lang.toUpperCase()}</span>

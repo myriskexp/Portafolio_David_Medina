@@ -1,39 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import AboutBlock from './AboutBlock.astro';
 import { pageText } from '../i18n/routes';
 import type { Lang } from '../i18n/home';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const t = pageText[lang].about;
-
-/* Biografía aprobada por David (17-dic-2026): sin empresas, clientes ni cifras. */
-const body = {
-  es: [
-    'David Medina es profesional de riesgos empresariales y cuantitativos, radicado en Bogotá. Ha gestionado riesgo en aviación comercial, servicios de seguridad y organizaciones internacionales, y convierte datos de riesgo en decisiones para juntas directivas. Cuantifica la incertidumbre con simulación Monte Carlo y modelos financieros en Excel y Python, y lidera continuidad del negocio, control interno y transformación digital. Cuenta con las certificaciones PMI-RMP® y ABCP, y el certificado de ciencia de datos de IBM.',
-  ],
-  en: [
-    'David Medina is an enterprise and quantitative risk professional based in Bogotá. He has managed risk in commercial aviation, security services and international organizations, turning risk data into board-level decisions. He quantifies uncertainty with Monte Carlo simulation and financial models in Excel and Python, and leads business continuity, internal control and digital transformation. He holds the PMI-RMP® and ABCP certifications and the IBM Data Science Professional Certificate.',
-  ],
-}[lang];
-const alt = lang === 'es' ? 'Retrato de David Medina' : 'Portrait of David Medina';
 ---
 <Base lang={lang} page="about" title={t.title}>
   <main class="page about">
     <h1>{t.title}</h1>
-    <div class="grid">
-      <img src={`${base}/david-medina.webp`} alt={alt} width="320" height="320" />
-      <div>
-        {body.map((p) => <p>{p}</p>)}
-      </div>
-    </div>
+    <AboutBlock lang={lang} />
   </main>
 </Base>
-
-<style>
-  .grid { display: grid; grid-template-columns: 320px 1fr; gap: 32px; align-items: start; margin-top: 24px; }
-  img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #D9DEE4; }
-  p { max-width: 62ch; }
-  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } img { max-width: 260px; } }
-</style>
