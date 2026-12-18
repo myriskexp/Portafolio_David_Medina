@@ -20,16 +20,18 @@ const Y = (v: number) => T + ph - (v / ymax) * ph;
 const yticks = Array.from({ length: ymax + 1 }, (_, i) => i).filter((i) => i % (ymax > 6 ? 2 : 1) === 0);
 const fmtX = (v: number) => xfmt.replace('{v}', f(v / (xfmt.includes('k') ? 1000 : 1)));
 const bw = pw / bins;
+const id = `n${Math.abs([...title].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7))}`;
+const rowsT = Array.from({ length: bins }, (_, i) => ({ a: x0 + i * step, b: x0 + (i + 1) * step, v: series.map((s) => s.pct[first + i] ?? 0) }));
 ---
 <figure class="vz">
   <figcaption><strong>{title}</strong><span>{sub}</span></figcaption>
   <ul class="legend">
     {series.map((s) => <li style={`--c:${s.color}`}><i></i>{s.legend}</li>)}
   </ul>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}. ${series.map((s) => s.legend).join('; ')}`}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}. ${series.map((s) => s.legend).join('; ')}`} aria-describedby={id}>
     {yticks.map((t) => (<g><line class="grid" x1={L} x2={W - R} y1={Y(t)} y2={Y(t)} /><text class="tk" x={L - 5} y={Y(t) + 4} text-anchor="end">{t}%</text></g>))}
     {series.map((s) => s.pct.slice(first, last + 1).map((v, i) => v > 0 && (
-      <rect class="bar" tabindex="0" style={`--c:${s.color}`} x={L + i * bw + 0.5} y={Y(v)} width={Math.max(bw - 1, 1)} height={Y(0) - Y(v)}
+      <rect class="bar" style={`--c:${s.color}`} x={L + i * bw + 0.5} y={Y(v)} width={Math.max(bw - 1, 1)} height={Y(0) - Y(v)}
         data-tip={`${s.label}\n${fmtX(x0 + (first + i - first) * step)} – ${fmtX(x0 + (i + 1) * step)}\n${f(v, 1)}% ${lang === "es" ? "de las corridas" : "of runs"}`} />
     )))}
     <line class="axis" x1={L} x2={W - R} y1={Y(0)} y2={Y(0)} />
@@ -39,5 +41,12 @@ const bw = pw / bins;
     <text class="al" x={L + pw / 2} y={H - 6} text-anchor="middle">{xlabel}</text>
     <text class="al" x="10" y={T + ph / 2} text-anchor="middle" transform={`rotate(-90 10 ${T + ph / 2})`}>{ylabel}</text>
   </svg>
-  <p class="note">{note}</p>
+  <p class="note" id={id}>{note}</p>
+  <details class="dt">
+    <summary>{lang === 'es' ? 'Ver los datos como tabla' : 'View the data as a table'}</summary>
+    <table>
+      <thead><tr><th scope="col">{xlabel}</th>{series.map((s) => <th scope="col">{s.label} (%)</th>)}</tr></thead>
+      <tbody>{rowsT.map((r) => <tr><th scope="row">{fmtX(r.a)} – {fmtX(r.b)}</th>{r.v.map((v) => <td>{f(v, 1)}</td>)}</tr>)}</tbody>
+    </table>
+  </details>
 </figure>

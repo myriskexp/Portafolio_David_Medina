@@ -10,10 +10,10 @@ export interface PlanMetric {
 export interface Plan { id: 'e1' | 'e2'; name: Record<Lang, string>; days: PlanMetric; cost: PlanMetric }
 
 export const plans: Plan[] = [
-  { id: 'e1', name: { es: 'E1 · Secuencial', en: 'E1 · Sequential' },
+  { id: 'e1', name: { es: 'E1 secuencial', en: 'E1 sequential' },
     days: { p50: 106.0, p50lo: 105.7, p50hi: 106.3, p90: 119.9, p90lo: 119.3, p90hi: 120.3, pMeet: 25.9, pMeetPm: 1.1 },
     cost: { p50: 20591, p50lo: 20519, p50hi: 20648, p90: 23346, p90lo: 23236, p90hi: 23436, pMeet: 37.8, pMeetPm: 1.2 } },
-  { id: 'e2', name: { es: 'E2 · Paralelo', en: 'E2 · Parallel' },
+  { id: 'e2', name: { es: 'E2 paralelo', en: 'E2 parallel' },
     days: { p50: 95.1, p50lo: 94.8, p50hi: 95.4, p90: 108.3, p90lo: 108.0, p90hi: 108.8, pMeet: 68.7, pMeetPm: 1.2 },
     cost: { p50: 23558, p50lo: 23474, p50hi: 23632, p90: 27082, p90lo: 26926, p90hi: 27205, pMeet: 5.0, pMeetPm: 0.6 } },
 ];
