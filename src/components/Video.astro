@@ -31,6 +31,8 @@ const text = {
     align-items: center; justify-content: center; border: 0; background: transparent;
     color: var(--blue); font: 600 1.1rem system-ui; cursor: pointer;
   }
+  .play .icon { transition: transform .12s ease-out; }
+  .play:active .icon { transform: scale(.97); }
   .icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--orange); color: var(--ink); }
   .note { margin-top: 10px; font-size: .85rem; color: var(--muted); }
 </style>

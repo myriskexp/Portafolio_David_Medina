@@ -68,11 +68,11 @@ const parts = t.parts.map((p, i) => ({ ...p, ...geo[i], n: i + 1 }));
             mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%);
   }
   .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .lines line { stroke: var(--orange); stroke-width: 1.4; opacity: 0; transition: opacity .4s; }
-  .lines circle { fill: var(--orange); opacity: 0; transition: opacity .4s; }
+  .lines line { stroke: var(--orange); stroke-width: 1.4; opacity: 0; transition: opacity .25s ease-out; }
+  .lines circle { fill: var(--orange); opacity: 0; transition: opacity .25s ease-out; }
   .lines line.on, .lines circle.on { opacity: 1; }
 
-  .label { position: absolute; width: 23%; opacity: 0; transform: translateY(-50%); transition: opacity .4s; }
+  .label { position: absolute; width: 23%; opacity: 0; transform: translateY(-50%); transition: opacity .25s ease-out; }
   .label.on { opacity: 1; }
   .label.left { left: 3%; text-align: right; }
   .label.right { right: 3%; text-align: left; }
@@ -92,11 +92,11 @@ const parts = t.parts.map((p, i) => ({ ...p, ...geo[i], n: i + 1 }));
       display: flex; position: absolute; left: var(--pl); top: var(--pt);
       width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
       background: var(--orange); color: var(--ink); font: 700 11px system-ui;
-      align-items: center; justify-content: center; opacity: 0; transition: opacity .4s;
+      align-items: center; justify-content: center; opacity: 0; transition: opacity .25s ease-out;
     }
     .pin.on { opacity: 1; }
     .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; list-style: none; width: 100%; padding: 0 16px; font-size: .82rem; }
-    .legend li { opacity: 0; transition: opacity .4s; }
+    .legend li { opacity: 0; transition: opacity .25s ease-out; }
     .legend li.on { opacity: 1; }
     .legend b { color: var(--blue); }
     .legend i { font-style: normal; color: var(--purple); font-weight: 700; }
