@@ -19,22 +19,13 @@ const headline = (slug: string) =>
     <div class="cards">
       {g.projects.map((p) => (
         <article class="card">
-          {p.href ? (
-            <>
-              <span class="kicker">{studyLabel[lang]}</span>
-              <Card>{p.title ? p.title[lang] : p.name[lang]}</Card>
-            </>
-          ) : (
-            <>
-              <span class="kicker">{p.name[lang]}</span>
-              <Card>{headline(p.slug)}</Card>
-            </>
-          )}
+          <Card>{p.href ? (p.title ? p.title[lang] : p.name[lang]) : headline(p.slug)}</Card>
           {summaries[`${lang}/${p.slug}`] && <p>{summaries[`${lang}/${p.slug}`]}</p>}
           {p.href
             ? <a href={p.href} target="_blank" rel="noopener noreferrer">{ui[lang].open}</a>
             : <a href={`${base}/${routes.portfolio[lang]}${p.slug}/`}>{ui[lang].read}</a>}
           {p.study && <a href={p.study} target="_blank" rel="noopener noreferrer">{ui[lang].open}</a>}
+          <span class="meta">{p.href ? studyLabel[lang] : p.name[lang]}</span>
         </article>
       ))}
     </div>
@@ -46,7 +37,7 @@ const headline = (slug: string) =>
   .group-title { color: var(--purple); font-size: 1.3rem; padding-bottom: 8px; border-bottom: 2px solid var(--orange); display: inline-block; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
   .card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
-  .kicker { font-size: .9rem; color: var(--purple); font-weight: 600; }
+  .meta { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--purple); font-weight: 600; }
   .card :global(h3), .card :global(h4) { color: var(--blue); font-size: 1.1rem; line-height: 1.3; }
   .card:first-child :global(h3), .card:first-child :global(h4) { font-size: 1.25rem; }
   .card:first-child { border-top: 3px solid var(--blue); }
