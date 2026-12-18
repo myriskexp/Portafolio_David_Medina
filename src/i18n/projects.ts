@@ -10,8 +10,8 @@ export interface Project { slug: string; name: L<string>; href?: string; title?:
 
 /* Etiqueta de las tarjetas de solo enlace (estudios con datos públicos de internet). */
 export const studyLabel: L<string> = {
-  es: 'Market Intelligence · estudio de ejemplo con datos públicos de internet',
-  en: 'Market Intelligence · example study with public data from the internet',
+  es: 'Estudio de ejemplo con datos públicos de internet',
+  en: 'Example study with public data from the internet',
 };
 
 /* Resumen de una línea de cada ficha, redactado con myrisk-storytelling (sin cifras nuevas ni redondeos).
@@ -94,7 +94,7 @@ export const ui: L<{ draft: string; read: string; open: string; back: string; po
   es: {
     draft: 'Agrupación definida por David; los nombres de los proyectos deben coincidir con los del CV y LinkedIn.',
     read: 'Leer la ficha',
-    open: 'Abrir el estudio ↗',
+    open: 'Abrir el estudio (nueva pestaña)',
     back: '← Volver al portafolio',
     thesis: 'Un riesgo que no se cuantifica es una opinión, y una opinión no se puede planificar ni presupuestar.',
     portfolioIntro: 'Cada proyecto tiene una ficha ejecutiva: la decisión, la evidencia y los límites del análisis. El código y los detalles técnicos están en GitHub.',
@@ -102,7 +102,7 @@ export const ui: L<{ draft: string; read: string; open: string; back: string; po
   en: {
     draft: 'Grouping defined by David; project names must match the CV and LinkedIn.',
     read: 'Read the brief',
-    open: 'Open the study ↗',
+    open: 'Open the study (new tab)',
     back: '← Back to portfolio',
     thesis: "A risk that isn't quantified is an opinion, and an opinion can't be planned or budgeted.",
     portfolioIntro: 'Each project has an executive brief: the decision, the evidence and the limits of the analysis. Code and technical details are on GitHub.',
