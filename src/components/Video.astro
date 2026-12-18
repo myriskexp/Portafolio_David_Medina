@@ -5,6 +5,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 
 const VIDEO_ID = 'sz2eSbsE9xo';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const text = {
   es: { heading: 'Decisiones bajo incertidumbre', play: 'Ver el vídeo (4:02)', note: 'Se carga desde YouTube solo cuando lo reproduces.', title: 'Vídeo de David Medina sobre decisiones bajo incertidumbre' },
   en: { heading: 'Decisions under uncertainty', play: 'Watch the video (4:02)', note: 'Loads from YouTube only when you play it.', title: 'David Medina video on decisions under uncertainty' },
@@ -13,9 +14,10 @@ const text = {
 <section class="video" aria-labelledby="video-h">
   <h2 id="video-h">{text.heading}</h2>
   <div class="frame" data-id={VIDEO_ID} data-title={text.title}>
-    <button type="button" class="play">
-      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
-      <span>{text.play}</span>
+    <button type="button" class="play" aria-label={`${text.play}. ${text.title}`}>
+      <img class="thumb" src={`${base}/video-miniatura.webp`} alt="" width="1024" height="576" loading="lazy" decoding="async" />
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      <span class="label" aria-hidden="true">{text.play}</span>
     </button>
   </div>
   <p class="note">{text.note}</p>
@@ -24,16 +26,20 @@ const text = {
 <style>
   .video { max-width: 900px; margin: 0 auto; padding: 72px clamp(16px, 6vw, 40px); text-align: center; }
   h2 { color: var(--blue); font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 24px; }
-  .frame { position: relative; aspect-ratio: 16 / 9; background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .frame { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(160deg, var(--bg) 0%, var(--white) 100%); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .play {
-    position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; gap: 12px;
-    align-items: center; justify-content: center; border: 0; background: transparent;
-    color: var(--blue); font: 600 1.1rem system-ui; cursor: pointer;
+    position: absolute; inset: 0; width: 100%; display: flex; flex-direction: row; gap: 14px;
+    align-items: flex-end; justify-content: center; border: 0; background: transparent;
+    color: var(--blue); font: 600 1.1rem system-ui; cursor: pointer; padding: 0 16px 8px; min-height: 60px;
   }
+  .thumb { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 60px); object-fit: contain; }
+  .play .icon, .play .label { position: relative; }
+  .play .label { color: var(--white); background: var(--blue); padding: 0 18px; border-radius: 6px; height: 44px; display: inline-flex; align-items: center; }
+  .play:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; }
   .play .icon { transition: transform .12s ease-out; }
   .play:active .icon { transform: scale(.97); }
-  .icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--orange); color: var(--ink); }
+  .icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 2px 10px rgba(31, 41, 51, .18); background: var(--orange); color: var(--ink); }
   .note { margin-top: 10px; font-size: .85rem; color: var(--muted); }
 </style>
 
