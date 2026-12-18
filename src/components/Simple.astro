@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { pageText, type PageKey } from '../i18n/routes';
+import type { Lang } from '../i18n/home';
+
+interface Props { lang: Lang; page: 'about' | 'portfolio' }
+const { lang, page } = Astro.props;
+const t = pageText[lang][page];
+---
+<Base lang={lang} page={page as PageKey} title={t.title}>
+  <main id="contenido" class="page">
+    <h1>{t.title}</h1>
+    <p><span class="todo">{t.todo}</span></p>
+  </main>
+</Base>

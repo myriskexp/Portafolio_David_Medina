@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import AboutBlock from './AboutBlock.astro';
+import { pageText } from '../i18n/routes';
+import type { Lang } from '../i18n/home';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pageText[lang].about;
+---
+<Base lang={lang} page="about" title={t.title}>
+  <main id="contenido" class="page about">
+    <h1>{t.title}</h1>
+    <AboutBlock lang={lang} />
+  </main>
+</Base>

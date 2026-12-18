@@ -1,0 +1,41 @@
+---
+import type { Lang } from '../../i18n/home';
+interface Cls { label: string; color: string }
+interface Quad { x: number; y: number; text: string; anchor?: 'start' | 'end' | 'middle' }
+interface Props {
+  lang: Lang; title: string; sub: string; note: string; xlabel: string; ylabel: string;
+  points: number[][]; classes: Cls[]; x: [number, number]; y: [number, number]; xticks: number[]; yticks: number[];
+  xfmt?: string; yfmt?: string; guides?: { axis: 'x' | 'y'; value: number; label: string }[]; quads?: Quad[]; tipx: string; tipy: string; r?: number; legend?: string[];
+}
+const { title, sub, note, xlabel, ylabel, points, classes, x, y, xticks, yticks, xfmt = '{v}', yfmt = '{v}', guides = [], quads = [], tipx, tipy, r = 3, legend } = Astro.props;
+const W = 400, H = 270, L = 58, Rm = 10, T = 12, B = 44, pw = W - L - Rm, ph = H - T - B;
+const X = (v: number) => L + ((v - x[0]) / (x[1] - x[0])) * pw;
+const Y = (v: number) => T + ph - ((v - y[0]) / (y[1] - y[0])) * ph;
+const id = `n${Math.abs([...title].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7))}`;
+const fmt = (t: string, v: number) => t.replace('{v}', String(v));
+---
+<figure class="vz">
+  <figcaption><strong>{title}</strong><span>{sub}</span></figcaption>
+  <ul class="legend">
+    {classes.map((c, i) => <li style={`--c:${c.color}`} class={classes.length > 1 && i === 0 ? "sq" : ""}><i></i>{legend ? legend[i] : c.label}</li>)}
+  </ul>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}. ${sub}`} aria-describedby={id}>
+    {yticks.map((t) => (<g><line class="grid" x1={L} x2={W - Rm} y1={Y(t)} y2={Y(t)} /><text class="tk" x={L - 5} y={Y(t) + 4} text-anchor="end">{fmt(yfmt, t)}</text></g>))}
+    <line class="axis" x1={L} x2={W - Rm} y1={Y(y[0])} y2={Y(y[0])} />
+    {xticks.map((t) => (<g><line class="axis" x1={X(t)} x2={X(t)} y1={Y(y[0])} y2={Y(y[0]) + 4} /><text class="tk" x={X(t)} y={Y(y[0]) + 17} text-anchor="middle">{fmt(xfmt, t)}</text></g>))}
+    {guides.map((g) => g.axis === 'x'
+      ? (<g><line class="target" x1={X(g.value)} x2={X(g.value)} y1={T} y2={Y(y[0])} /><text class="tl" x={X(g.value) + 4} y={Y(y[0]) - 6}>{g.label}</text></g>)
+      : (<g><line class="target" x1={L} x2={W - Rm} y1={Y(g.value)} y2={Y(g.value)} /><text class="tl" x={W - Rm - 4} y={Y(g.value) - 4} text-anchor="end">{g.label}</text></g>))}
+    {points.map((p) => {
+      const c = p[2] ?? 0, tip = `${classes[c].label}\n${tipx}: ${fmt(xfmt, p[0])}\n${tipy}: ${fmt(yfmt, p[1])}`;
+      /* Con dos clases, la primera usa un cuadrado: la diferencia no depende solo del color. */
+      return classes.length > 1 && c === 0
+        ? <rect class="pt" style={`--c:${classes[c].color}`} x={X(p[0]) - r} y={Y(p[1]) - r} width={r * 2} height={r * 2} data-tip={tip} />
+        : <circle class="pt" style={`--c:${classes[c].color}`} cx={X(p[0])} cy={Y(p[1])} r={r} data-tip={tip} />;
+    })}
+    {quads.map((q) => <text class="ql" x={X(q.x)} y={Y(q.y)} text-anchor={q.anchor ?? 'middle'}>{q.text}</text>)}
+    <text class="al" x={L + pw / 2} y={H - 6} text-anchor="middle">{xlabel}</text>
+    <text class="al" x="12" y={T + ph / 2} text-anchor="middle" transform={`rotate(-90 12 ${T + ph / 2})`}>{ylabel}</text>
+  </svg>
+  <p class="note" id={id}>{note}</p>
+</figure>

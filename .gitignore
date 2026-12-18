@@ -16,3 +16,4 @@ docs/
 .DS_Store
 Thumbs.db
 ~$*
+tests/forbidden.local.txt

@@ -1,0 +1,57 @@
+---
+import '@fontsource/lexend/latin-500.css';
+import '@fontsource/lexend/latin-600.css';
+import '@fontsource/lexend/latin-700.css';
+import '@fontsource/source-sans-3/latin-400.css';
+import '@fontsource/source-sans-3/latin-600.css';
+import '@fontsource/source-sans-3/latin-700.css';
+import '../styles/global.css';
+import { home, type Lang } from '../i18n/home';
+import { routes, nav, type PageKey } from '../i18n/routes';
+
+interface Props { lang: Lang; page?: PageKey; title?: string; description?: string }
+const { lang, page = 'home', title, description } = Astro.props;
+const t = home[lang];
+const n = nav[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (key: PageKey, l: Lang) => `${base}/${routes[key][l]}`;
+const other = t.otherLang;
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description ?? t.sub} />
+    <title>{title ? `${title} · ${t.siteTitle}` : t.title}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.siteTitle} />
+    <meta property="og:title" content={title ? `${title} · ${t.siteTitle}` : t.title} />
+    <meta property="og:description" content={description ?? t.sub} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+    <meta property="og:image" content={new URL(`${base}/david-medina.webp`, Astro.site).href} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href={`${base}/logo.png`} />
+    <link rel="alternate" hreflang={other.code} href={href(page, other.code)} />
+  </head>
+  <body id="top">
+    <a class="skip" href="#contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+    <header class="site-header">
+      <a href={href('home', lang)} class="logo-link">
+        <img src={`${base}/logo-header.webp`} alt={t.siteTitle} width="202" height="76" />
+      </a>
+      <nav class="main-nav" aria-label={n.menu}>
+        <a href={page === 'home' ? '#top' : href('home', lang)} aria-current={page === 'home' ? 'page' : undefined}>{n.home}</a>
+        <a href={page === 'home' ? '#sobre-mi' : href('about', lang)} aria-current={page === 'about' ? 'page' : undefined}>{n.about}</a>
+        <a href={page === 'home' ? '#portafolio' : href('portfolio', lang)} aria-current={page === 'portfolio' ? 'page' : undefined}>{n.portfolio}</a>
+      </nav>
+      <nav class="lang" aria-label="Idioma / Language">
+        <span aria-current="true">{lang.toUpperCase()}</span>
+        <a href={href(page, other.code)} hreflang={other.code}>{other.label}</a>
+      </nav>
+    </header>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PortfolioCards from './PortfolioCards.astro';
+import { pageText } from '../i18n/routes';
+import { ui } from '../i18n/projects';
+import type { Lang } from '../i18n/home';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pageText[lang].portfolio;
+---
+<Base lang={lang} page="portfolio" title={t.title}>
+  <main id="contenido" class="page">
+    <h1>{t.title}</h1>
+    <p class="thesis">{ui[lang].thesis}</p>
+    <p class="intro-text">{ui[lang].portfolioIntro}</p>
+    <PortfolioCards lang={lang} />
+  </main>
+</Base>
+
+<style>
+  .intro-text { max-width: 62ch; }
+  .thesis { font-size: 1.2rem; font-weight: 600; color: var(--ink); max-width: 62ch; margin: 8px 0 16px; }
+</style>

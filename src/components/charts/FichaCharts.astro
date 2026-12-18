@@ -1,0 +1,180 @@
+---
+import Hist from './Hist.astro';
+import Scatter from './Scatter.astro';
+import Bars from './Bars.astro';
+import Heat from './Heat.astro';
+import Embed3D from './Embed3D.astro';
+import { makeFmt } from './fmt';
+import type { Lang } from '../../i18n/home';
+import med from '../../data/medicamentos.json';
+import sx from '../../data/spacex.json';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const es = lang === 'es';
+const f = makeFmt(lang);
+const L = <T,>(a: T, b: T) => (es ? a : b);
+const P = (n: number, d = 1) => `${f(n, d)}%`;
+const BLUE = 'var(--blue)', PURPLE = 'var(--purple)';
+
+/* ---------- Medicamentos ---------- */
+const medDays = {
+  title: L('En paralelo la mayoría de las corridas termina en 100 días o menos; en secuencia, una de cuatro', 'In parallel most runs finish within 100 days; in sequence, about one in four'),
+  sub: L('Distribución de la duración total en 6.000 corridas simuladas por plan. Línea: la meta de 100 días.', 'Distribution of total duration across 6,000 simulated runs per plan. Line: the 100-day target.'),
+  xlabel: L('Duración total (días)', 'Total duration (days)'), ylabel: L('% de corridas', '% of runs'),
+  series: [
+    { id: 'e1', label: L('E1 secuencial', 'E1 sequential'), color: BLUE, pct: med.days.e1.pct, legend: L(`E1 secuencial: ${P(25.9)} cumple 100 d`, `E1 sequential: ${P(25.9)} meet 100 d`) },
+    { id: 'e2', label: L('E2 paralelo', 'E2 parallel'), color: PURPLE, pct: med.days.e2.pct, legend: L(`E2 paralelo: ${P(68.7)} cumple 100 d`, `E2 parallel: ${P(68.7)} meet 100 d`) },
+  ],
+};
+const medCost = {
+  title: L('En paralelo casi todas las corridas superan los $20.000; en secuencia, seis de cada diez', 'In parallel nearly every run exceeds $20,000; in sequence, six in ten'),
+  sub: L('Distribución del costo total en 6.000 corridas simuladas por plan. Línea: el tope de $20.000 (USD).', 'Distribution of total cost across 6,000 simulated runs per plan. Line: the $20,000 cap (USD).'),
+  xlabel: L('Costo total (USD)', 'Total cost (USD)'), ylabel: L('% de corridas', '% of runs'),
+  series: [
+    { id: 'e1', label: L('E1 secuencial', 'E1 sequential'), color: BLUE, pct: med.cost.e1.pct, legend: L(`E1 secuencial: ${P(37.8)} cumple $20.000`, `E1 sequential: ${P(37.8)} meet $20,000`) },
+    { id: 'e2', label: L('E2 paralelo', 'E2 parallel'), color: PURPLE, pct: med.cost.e2.pct, legend: L(`E2 paralelo: ${P(5.0)} cumple $20.000`, `E2 parallel: ${P(5.0)} meet $20,000`) },
+  ],
+};
+const medNote = L(
+  'Fuente: simulación Monte Carlo de un caso ilustrativo (supuestos propios, sin datos reales; montos en USD). Los porcentajes de cumplimiento son los de la tabla de la ficha (6.000 corridas por plan, ± 1,2 pp o menos por ruido de simulación). La forma de las barras sale de 6.000 corridas guardadas del mismo modelo y puede diferir de la tabla hasta en 1,5 puntos porcentuales.',
+  'Source: Monte Carlo simulation of an illustrative case (own assumptions, no real data; amounts in USD). Meeting percentages are those in the ficha table (6,000 runs per plan, ± 1.2 pp or less from simulation noise). Bar shapes come from 6,000 saved runs of the same model and may differ from the table by up to 1.5 percentage points.');
+const medScatter = {
+  title: L('En paralelo, 64% cumple el plazo pero excede el presupuesto; solo 5% cumple ambas metas', 'In parallel, 64% meet the deadline but exceed the budget; only 5% meet both targets'),
+  sub: L('Cada punto es una corrida simulada del plan paralelo (muestra de 700 de 6.000): duración contra costo.', 'Each point is a simulated run of the parallel plan (a sample of 700 of 6,000): duration versus cost.'),
+  note: L('Los puntos son corridas simuladas, no personas ni proyectos reales. Porcentajes de los cuadrantes: tabla de la ficha (6.000 corridas; ninguna cumple el presupuesto y falla el plazo). La muestra de 700 puntos es solo para legibilidad.',
+          'Points are simulated runs, not people or real projects. Quadrant percentages: ficha table (6,000 runs; none meet the budget and miss the deadline). The 700-point sample is only for legibility.'),
+};
+
+/* ---------- SpaceX ---------- */
+const yr = sx.by_year;
+const early = yr.filter((y) => y.year <= 2013);
+const eK = early.reduce((a, y) => a + y.k, 0), eN = early.reduce((a, y) => a + y.n, 0);
+const wil = (k: number, n: number) => { const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = (z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / d; return [100 * (c - h), 100 * (c + h)]; };
+const yearRows = [{ label: '2010–2013', k: eK, n: eN }, ...yr.filter((y) => y.year >= 2014).map((y) => ({ label: String(y.year), k: y.k, n: y.n }))].map((r) => {
+  const [lo, hi] = wil(r.k, r.n);
+  return { label: r.label, sub: `n = ${r.n}`, value: (100 * r.k) / r.n, lo, hi, text: `${r.k}/${r.n} (${P((100 * r.k) / r.n, 0)})`,
+    tip: `${r.label}\n${r.k} ${L('éxitos de', 'successes out of')} ${r.n} ${L('lanzamientos', 'launches')} (${P((100 * r.k) / r.n)})\n${L('Intervalo 95%', '95% interval')}: ${P(lo, 0)} – ${P(hi, 0)}` };
+});
+const modelRows = [
+  { label: L('Árbol de decisión', 'Decision tree'), k: 17, lo: 74, hi: 99 },
+  { label: L('Regresión logística', 'Logistic regression'), k: 15, lo: 61, hi: 94 },
+  { label: 'SVM', k: 15, lo: 61, hi: 94 },
+  { label: 'KNN', k: 15, lo: 61, hi: 94 },
+].map((m) => ({ label: m.label, sub: `${m.k}/18`, value: (100 * m.k) / 18, lo: m.lo, hi: m.hi, text: `${P((100 * m.k) / 18)} (${m.lo}–${m.hi}%)`,
+  tip: `${m.label}\n${m.k}/18 = ${P((100 * m.k) / 18)}\n${L('Intervalo 95%', '95% interval')}: ${m.lo}% – ${m.hi}%` }));
+modelRows.push({ label: L('Línea base: “siempre aterriza”', 'Baseline: “always lands”'), sub: '12/18', value: 66.7, lo: 44, hi: 84, text: `${P(66.7)} (44–84%)`, base: true,
+  tip: `${L('Línea base: responder siempre “aterriza”', 'Baseline: always answer “lands”')}\n12/18 = ${P(66.7)}\n${L('Intervalo 95%', '95% interval')}: 44% – 84%` } as any);
+
+/* ---------- Support Triage ---------- */
+const triage = [
+  { label: 'Haiku', k: 65, v: 90.3, lo: 77.8, hi: 100 },
+  { label: 'Sonnet', k: 66, v: 91.7, lo: 79.2, hi: 100 },
+  { label: 'Opus', k: 63, v: 87.5, lo: 75.0, hi: 97.2 },
+].map((m) => ({ label: m.label, sub: `${m.k}/72 ${L('llamadas', 'calls')}`, value: m.v, lo: m.lo, hi: m.hi, text: `${P(m.v)} (${P(m.lo)}–${P(m.hi)})`,
+  tip: `${m.label}\n${m.k}/72 = ${P(m.v)}\n${L('Intervalo 95%', '95% interval')}: ${P(m.lo)} – ${P(m.hi)}` }));
+triage.push({ label: L('Línea base: “siempre billing”', 'Baseline: “always billing”'), sub: `11/24 ${L('mensajes', 'messages')}`, value: 45.8, lo: undefined as any, hi: undefined as any, text: P(45.8), base: true,
+  tip: L('Línea base: responder siempre “billing” acierta 11 de 24 mensajes (45,8%)', 'Baseline: always answering “billing” gets 11 of 24 messages right (45.8%)') } as any);
+
+/* ---------- Pet shops ---------- */
+const chains = [
+  { n: 'Laika', v: 165.9, g: L('−3,2%', '−3.2%') }, { n: 'Agrocampo', v: 165.5, g: '+3,3%' }, { n: 'Puppis', v: 123.2, g: '+12,5%' }, { n: 'Animals', v: 95.9, g: '+4,9%' },
+].map((c) => ({ label: c.n, sub: '', value: c.v, text: `COP ${f(c.v, 1)} ${L('mil millones', 'bn')} (${es ? c.g : c.g.replace(',', '.')} ${L('vs. 2023', 'vs. 2023')})`,
+  tip: `${c.n}\n${L('Ingresos 2024', '2024 revenue')}: COP ${f(c.v, 1)} ${L('mil millones', 'billion')}\n${L('Variación vs. 2023', 'Change vs. 2023')}: ${es ? c.g : c.g.replace(',', '.')}` }));
+const concentration = [
+  { label: L('Colombia: 4 mayores cadenas', 'Colombia: 4 largest chains'), sub: L('% del gasto total en mascotas', '% of total pet spending'), range: [7.4, 9.0] as [number, number], value: 9.0, text: L('7,4% a 9,0%', '7.4% to 9.0%'),
+    tip: L('Colombia, cuatro mayores cadenas: COP 550,5 mil millones en 2024 ÷ mercado total de COP 7,4 billones (Gabrica) o 6,1 billones (Euromonitor): 7,4% a 9,0%', 'Colombia, four largest chains: COP 550.5 bn in 2024 ÷ total market of COP 7.4 trn (Gabrica) or 6.1 trn (Euromonitor): 7.4% to 9.0%') },
+  { label: L('EE. UU.: 10 mayores', 'US: 10 largest'), sub: L('% del retail de productos (SAM)', '% of product retail (SAM)'), range: [73, 90] as [number, number], value: 90, text: L('~73% a ~90%', '~73% to ~90%'),
+    tip: L('EE. UU., diez mayores competidores: ~73% a ~90% del retail de productos de mascotas (rangos del estudio, no auditados)', 'US, ten largest competitors: ~73% to ~90% of pet product retail (study ranges, not audited)') },
+];
+const chewy = [
+  { label: 'Chewy', sub: L('año fiscal 2025', 'fiscal 2025'), value: 12.6, part: 10.5, text: L('US$12,6 mil millones (+8,3%)', 'US$12.6 bn (+8.3%)'), tip: L('Chewy, año fiscal 2025\nVentas netas: US$12,6 mil millones (+8,3%)\nPor Autoship (recompra automática): US$10,5 mil millones, ~83%', 'Chewy, fiscal 2025\nNet sales: US$12.6 billion (+8.3%)\nVia Autoship (automatic repurchase): US$10.5 billion, ~83%') },
+  { label: 'Petco', sub: L('año fiscal 2025', 'fiscal 2025'), value: 5.96, text: L('US$5,96 mil millones (−2,5%)', 'US$5.96 bn (−2.5%)'), tip: L('Petco, año fiscal 2025\nVentas netas: US$5,96 mil millones (−2,5%)\nIncluye servicios; 1.382 tiendas', 'Petco, fiscal 2025\nNet sales: US$5.96 billion (−2.5%)\nIncludes services; 1,382 stores') },
+];
+
+/* ---------- K-means ---------- */
+const segs = [
+  { n: L('Con experiencia, estudios finalizados', 'With experience, studies completed'), fam: L('Núcleo con experiencia', 'Experienced core'), p: 20.9, v: [24.7, 0.04, 1.0, 1.183, 0.0, 0.0] },
+  { n: L('Con experiencia, estudios interrumpidos', 'With experience, studies interrupted'), fam: L('Núcleo con experiencia', 'Experienced core'), p: 12.4, v: [27.957, 0.065, 1.0, 1.195, 0.0, 1.0] },
+  { n: L('Maduros con experiencia', 'Mature with experience'), fam: L('Núcleo con experiencia', 'Experienced core'), p: 11.5, v: [43.922, 0.071, 0.941, 1.297, 0.049, 0.058] },
+  { n: L('Estudiantes en curso', 'Students in progress'), fam: L('Talento de entrada', 'Entry talent'), p: 15.6, v: [24.055, 0.075, 0.619, 1.283, 1.0, 0.0] },
+  { n: L('Sin experiencia declarada, estudios interrumpidos', 'No declared experience, studies interrupted'), fam: L('Talento de entrada', 'Entry talent'), p: 11.7, v: [28.826, 0.033, 0.0, 1.29, 0.0, 1.0] },
+  { n: L('Sin experiencia declarada, estudios finalizados', 'No declared experience, studies completed'), fam: L('Talento de entrada', 'Entry talent'), p: 8.7, v: [24.367, 0.027, 0.0, 1.229, 0.0, 0.0] },
+  { n: L('Bilingües profesionales', 'Bilingual professionals'), fam: L('Perfil especializado', 'Specialized profile'), p: 10.6, v: [23.729, 2.366, 0.739, 1.395, 0.452, 0.055] },
+  { n: L('Alta actividad de búsqueda', 'High search activity'), fam: L('Búsqueda intensiva', 'Intensive search'), p: 8.6, v: [30.134, 0.088, 0.834, 4.647, 0.069, 0.389] },
+];
+const hcols = [
+  { label: L('Edad', 'Age'), unit: L('años', 'years'), d: 1, pct: false },
+  { label: L('Inglés', 'English'), unit: L('de 0 a 4', 'on a 0–4 scale'), d: 1, pct: false },
+  { label: L('Experiencia declarada', 'Declared experience'), unit: L('% con experiencia', '% with experience'), d: 0, pct: true },
+  { label: L('Aplicaciones', 'Applications'), unit: L('promedio por candidato', 'average per candidate'), d: 1, pct: false },
+  { label: L('Cursando', 'Studying'), unit: L('% estudiando', '% studying'), d: 0, pct: true },
+  { label: L('Estudios interrumpidos', 'Studies interrupted'), unit: L('% con estudios interrumpidos', '% interrupted'), d: 0, pct: true },
+];
+const mx = hcols.map((_, i) => Math.max(...segs.map((s) => s.v[i])));
+const mn = hcols.map((_, i) => Math.min(...segs.map((s) => s.v[i])));
+const heatRows = segs.map((s) => ({
+  label: s.n, sub: `${s.fam} · ${P(s.p)}`, cells: s.v,
+  norm: s.v.map((v, i) => (v - mn[i]) / (mx[i] - mn[i] || 1)),
+  txt: s.v.map((v, i) => (hcols[i].pct ? P(v * 100, 0) : f(v, hcols[i].d))),
+}));
+---
+{slug === 'medicamentos' && <>
+  <Hist lang={lang} title={medDays.title} sub={medDays.sub} note={medNote} xlabel={medDays.xlabel} ylabel={medDays.ylabel} series={medDays.series} lo={med.days.e1.lo} step={med.days.e1.step} ticks={[80, 90, 100, 110, 120, 130]} xfmt={L('{v} d', '{v} d')} target={{ value: 100, label: L('meta: 100 d', 'target: 100 d') }} />
+  <Hist lang={lang} title={medCost.title} sub={medCost.sub} note={medNote} xlabel={medCost.xlabel} ylabel={medCost.ylabel} series={medCost.series} lo={med.cost.e1.lo} step={med.cost.e1.step} ticks={[16000, 20000, 24000, 28000, 32000]} xfmt="${v}k" target={{ value: 20000, label: L('tope: $20.000', 'cap: $20,000') }} />
+  <Scatter lang={lang} title={medScatter.title} sub={medScatter.sub} note={medScatter.note}
+    xlabel={L('Duración total (días)', 'Total duration (days)')} ylabel={L('Costo total (USD)', 'Total cost (USD)')}
+    points={med.scatter_e2} classes={[{ label: L('E2 paralelo (corrida simulada)', 'E2 parallel (simulated run)'), color: PURPLE }]}
+    x={[70, 130]} y={[16000, 34000]} xticks={[70, 80, 90, 100, 110, 120, 130]} yticks={[20000, 24000, 28000, 32000]} xfmt="{v}" yfmt="{v}"
+    guides={[{ axis: 'x', value: 100, label: L('100 d', '100 d') }, { axis: 'y', value: 20000, label: '$20.000' }]}
+    quads={[{ x: 71, y: 33000, text: L('64%: plazo sí, presupuesto no', '64%: on time, over budget'), anchor: 'start' }, { x: 129, y: 17200, text: L('31%: incumple ambas', '31%: misses both'), anchor: 'end' }, { x: 71, y: 17200, text: L('5%: cumple ambas', '5%: meets both'), anchor: 'start' }]}
+    tipx={L('Duración (días)', 'Duration (days)')} tipy={L('Costo (USD)', 'Cost (USD)')} r={2.6} />
+</>}
+{slug === 'capstone-falcon9' && <>
+  <Scatter lang={lang} title={L('Los seis primeros lanzamientos no lograron aterrizar; después los éxitos se vuelven la norma', 'The first six launches did not land; successes become the norm afterwards')}
+    sub={L('Los 90 lanzamientos de Falcon 9: número de vuelo contra masa de la carga. Color: resultado del aterrizaje.', 'All 90 Falcon 9 launches: flight number versus payload mass. Colour: landing outcome.')}
+    note={L('Fuente: copia estática de la API pública de SpaceX hecha por IBM (90 lanzamientos; el último, el 5-nov-2020). Éxito: 60 de 90 (66,7%; intervalo 95%: 56% a 75%). “Sin éxito” mezcla 9 aterrizajes fallidos y 21 lanzamientos sin intento o sin resultado, y se declara como límite. Los datos no son actuales.',
+            'Source: IBM static copy of the public SpaceX API (90 launches; the latest on 5 Nov 2020). Success: 60 of 90 (66.7%; 95% interval: 56% to 75%). “No success” mixes 9 failed landings and 21 launches with no attempt or no result, and is declared as a limit. The data are not current.')}
+    xlabel={L('Número de vuelo', 'Flight number')} ylabel={L('Carga útil (kg)', 'Payload (kg)')}
+    points={sx.points} classes={[{ label: L('Sin éxito (fallido o sin intento)', 'No success (failed or not attempted)'), color: PURPLE }, { label: L('Aterrizaje exitoso', 'Successful landing'), color: BLUE }]}
+    x={[0, 92]} y={[0, 16000]} xticks={[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]} yticks={[0, 4000, 8000, 12000, 16000]}
+    guides={[{ axis: 'x', value: 6.5, label: L('primeros 6', 'first 6') }]} tipx={L('Vuelo', 'Flight')} tipy={L('Carga (kg)', 'Payload (kg)')}
+    legend={[L('Sin éxito: 30 de 90', 'No success: 30 of 90'), L('Éxito: 60 de 90', 'Success: 60 of 90')]} />
+  <Bars title={L('La tasa de éxito sube con los años, pero con 6 a 19 lanzamientos por año los intervalos son amplios', 'The success rate rises over the years, but with 6 to 19 launches a year the intervals are wide')}
+    sub={L('% de aterrizajes exitosos por año de lanzamiento, con intervalo de confianza 95%. Línea: 66,7% global (60 de 90).', '% of successful landings by launch year, with 95% confidence interval. Line: 66.7% overall (60 of 90).')}
+    note={L('Fuente: los mismos 90 lanzamientos. 2010–2013 agrupa 5 lanzamientos (ninguno exitoso) por tamaño muestral. Intervalos de Wilson; con muestras tan pequeñas son amplios y no permiten afirmar diferencias entre años contiguos.', 'Source: the same 90 launches. 2010–2013 groups 5 launches (none successful) because of sample size. Wilson intervals; with samples this small they are wide and do not support claiming differences between adjacent years.')}
+    rows={yearRows} max={100} ticks={[0, 25, 50, 75, 100]} tickfmt="{v}%" baseline={{ value: 66.7, label: L('Tasa global: 66,7%', 'Overall rate: 66.7%') }} />
+  <Bars title={L('Un solo lanzamiento separa a los modelos: los intervalos se traslapan casi por completo', 'A single launch separates the models: the intervals overlap almost completely')}
+    sub={L('Exactitud en los 18 lanzamientos de prueba, con intervalo 95%. Línea: la línea base “siempre aterriza” (66,7%).', 'Accuracy on the 18 test launches, with 95% interval. Line: the “always lands” baseline (66.7%).')}
+    note={L('Fuente: ficha del proyecto (validación cruzada sobre 72 lanzamientos; prueba en 18). El modelo se eligió con el conjunto de prueba, así que el 94,4% es optimista; además falta verificar fuga de información por variables que pueden delatar el intento de aterrizaje.', 'Source: the project ficha (cross-validation on 72 launches; test on 18). The model was chosen using the test set, so 94.4% is optimistic; leakage from variables that may reveal a landing attempt still has to be checked.')}
+    rows={modelRows} max={100} ticks={[0, 25, 50, 75, 100]} tickfmt="{v}%" baseline={{ value: 66.7, label: L('Línea base: 66,7%', 'Baseline: 66.7%') }} />
+</>}
+{slug === 'kmeans-candidatos' && <>
+  <Heat title={L('Cada segmento se lee por sus rasgos más marcados: más oscuro es más alto frente a los demás segmentos', 'Each segment reads through its sharpest traits: darker means higher than the other segments')}
+    sub={L('Perfil promedio de los 8 segmentos en seis variables. El tono se calcula por columna; el número es el valor real.', 'Average profile of the 8 segments on six variables. Shading is computed per column; the number is the actual value.')}
+    note={L('Fuente: 10.348 candidatos seudonimizados de un mes de 2025; solo se muestran promedios por segmento (los porcentajes de cada segmento, con intervalos, están en el gráfico de tamaños). Los dos segmentos “sin experiencia declarada” no son legibles: el 99% dejó el campo vacío. Las diferencias describen a los grupos, no la idoneidad de ninguna persona.',
+            'Source: 10,348 pseudonymized candidates from one month of 2025; only segment averages are shown (each segment’s share, with intervals, is in the size chart). The two “no declared experience” segments are unreadable: 99% left the field blank. Differences describe the groups, not any person’s suitability.')}
+    cols={hcols.map((c) => ({ label: c.label, unit: c.unit }))} rows={heatRows} corner={L('Segmento · % de los candidatos', 'Segment · % of candidates')}
+    legendLo={L('menor', 'lower')} legendHi={L('mayor', 'higher')} />
+  <Embed3D lang={lang} />
+</>}
+{slug === 'support-triage-agent' && <>
+  <Bars title={L('Los tres modelos aciertan cerca de 9 de cada 10 llamadas, pero no hay evidencia de que uno sea mejor', 'All three models get about 9 in 10 calls right, but there is no evidence that one is better')}
+    sub={L('Categoría correcta en 72 llamadas por modelo (24 mensajes inventados × 3 corridas), con intervalo 95%. Línea: responder siempre “billing” (11 de 24 mensajes, 45,8%).', 'Correct category in 72 calls per model (24 invented messages × 3 runs), with 95% interval. Line: always answering “billing” (11 of 24 messages, 45.8%).')}
+    note={L('Fuente: banco de 24 mensajes inventados, evaluado con tres modelos de Claude; se aceptaron dos categorías en los 7 mensajes ambiguos. Las 72 llamadas por modelo no son independientes (repiten los mismos 24 mensajes), así que los intervalos son orientativos. No es un caso de cliente ni mide desempeño con tickets reales.', 'Source: bank of 24 invented messages, evaluated with three Claude models; two categories were accepted for the 7 ambiguous messages. The 72 calls per model are not independent (they repeat the same 24 messages), so the intervals are indicative. Not a client case and not a measure of performance on real tickets.')}
+    rows={triage} max={100} ticks={[0, 25, 50, 75, 100]} tickfmt="{v}%" baseline={{ value: 45.8, label: L('Línea base: 45,8%', 'Baseline: 45.8%') }} />
+</>}
+{slug === 'pet-shops' && <>
+  <Bars title={L('Ninguna de las cuatro mayores cadenas de Colombia supera COP 166 mil millones al año', 'None of Colombia’s four largest chains exceeds COP 166 billion a year')}
+    sub={L('Ingresos 2024 de las cuatro mayores cadenas especializadas, en COP mil millones, con su variación frente a 2023. Suman COP 550,5 mil millones.', '2024 revenue of the four largest specialty chains, in COP billions, with the change versus 2023. Together COP 550.5 billion.')}
+    note={L('Fuente: Mall & Retail (ingresos 2024). Otras cadenas (Tierragro, Kanu Pet, DogKat) se estiman por debajo de 1% cada una. Supermercados, marketplaces y quick commerce no están cuantificados.', 'Source: Mall & Retail (2024 revenue). Other chains (Tierragro, Kanu Pet, DogKat) are estimated below 1% each. Supermarkets, marketplaces and quick commerce are not quantified.')}
+    rows={chains} max={200} ticks={[0, 50, 100, 150, 200]} tickfmt="{v}" />
+  <Bars title={L('Colombia está fragmentada: las cuatro mayores suman 7% a 9% del gasto, frente a ~73% a ~90% de las diez mayores de EE. UU.', 'Colombia is fragmented: the four largest add up to 7% to 9% of spending, versus ~73% to ~90% for the ten largest in the US')}
+    sub={L('Participación conjunta de las mayores empresas, como rango.', 'Combined share of the largest players, as a range.')}
+    note={L('Las bases no son iguales: Colombia usa el gasto total del mercado (COP 7,4 billones, Gabrica, y COP 6,1 billones, Euromonitor) y cuatro cadenas; EE. UU. usa el retail de productos (SAM) y diez competidores, con rangos del estudio no auditados. Es una comparación de orden de magnitud, no de cifras exactas.', 'The bases differ: Colombia uses total market spending (COP 7.4 trillion, Gabrica, and COP 6.1 trillion, Euromonitor) and four chains; the US uses product retail (SAM) and ten competitors, with unaudited study ranges. It is an order-of-magnitude comparison, not exact figures.')}
+    rows={concentration} max={100} ticks={[0, 25, 50, 75, 100]} tickfmt="{v}%" />
+  <Bars title={L('Chewy, construido sobre recompra automática, vende más del doble que Petco y crece mientras Petco cae', 'Chewy, built on automatic repurchase, sells more than twice as much as Petco and grows while Petco shrinks')}
+    sub={L('Ventas netas del año fiscal 2025, en US$ mil millones. En morado, la parte de Chewy que llega por Autoship.', 'Net sales for fiscal 2025, in US$ billions. In purple, the part of Chewy’s sales that comes through Autoship.')}
+    note={L('Contraste entre modelos de negocio, no prueba de causa. Fuente: resultados anuales de Chewy y de Petco, año fiscal 2025. Las ventas de Petco incluyen servicios. Las cifras están en dólares y no se comparan con las de Colombia (pesos).', 'A contrast between business models, not proof of cause. Source: Chewy and Petco annual results, fiscal 2025. Petco’s sales include services. Figures are in dollars and are not compared with Colombia’s (pesos).')}
+    rows={chewy} max={14} ticks={[0, 4, 8, 12]} tickfmt="{v}" partLabel={L('Autoship: US$10,5 mil millones (~83% de Chewy)', 'Autoship: US$10.5 billion (~83% of Chewy)')} />
+</>}

@@ -1,0 +1,28 @@
+---
+interface Row { label: string; sub?: string; value: number; lo?: number; hi?: number; part?: number; text: string; tip: string; color?: string; base?: boolean; range?: [number, number] }
+interface Props { title: string; sub: string; note: string; rows: Row[]; max: number; ticks: number[]; tickfmt: string; baseline?: { value: number; label: string }; partLabel?: string }
+const { title, sub, note, rows, max, ticks, tickfmt, baseline, partLabel } = Astro.props;
+const pc = (v: number) => `${(v / max) * 100}%`;
+---
+<figure class="vz bars">
+  <figcaption><strong>{title}</strong><span>{sub}</span></figcaption>
+  <div class="brows" role="list">
+    {rows.map((r) => (
+      <div class={`brow${r.base ? ' base' : ''}`} role="listitem" tabindex="0" data-tip={r.tip} style={`--c:${r.color ?? 'var(--blue)'}`}>
+        <span class="bl">{r.label}{r.sub && <small>{r.sub}</small>}</span>
+        <span class="lane">
+          {ticks.map((t) => <i class="gl" style={`left:${pc(t)}`}></i>)}
+          {baseline && <i class="bline" style={`left:${pc(baseline.value)}`}></i>}
+          {r.range
+            ? <span class="rng" style={`left:${pc(r.range[0])};width:${pc(r.range[1] - r.range[0])}`}></span>
+            : <span class="fill" style={`width:${pc(r.value)}`}>{r.part !== undefined && <span class="part" style={`width:${(r.part / r.value) * 100}%`}></span>}</span>}
+          {r.lo !== undefined && r.hi !== undefined && <span class="ci" style={`left:${pc(r.lo)};width:${pc(r.hi - r.lo)}`}></span>}
+        </span>
+        <span class="bv">{r.text}</span>
+      </div>
+    ))}
+    <div class="baxis"><span></span><span class="ax">{ticks.map((t) => <b style={`left:${pc(t)}`}>{tickfmt.replace('{v}', String(t))}</b>)}</span><span></span></div>
+  </div>
+  {(baseline || partLabel) && <p class="bkey">{baseline && <span><i class="bsw"></i>{baseline.label}</span>}{partLabel && <span><i class="psw"></i>{partLabel}</span>}</p>}
+  <p class="note">{note}</p>
+</figure>

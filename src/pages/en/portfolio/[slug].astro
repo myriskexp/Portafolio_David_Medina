@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Ficha from '../../../components/Ficha.astro';
+
+export async function getStaticPaths() {
+  const fichas = await getCollection('fichas');
+  return fichas
+    .filter((f) => f.id.startsWith('en/'))
+    .map((entry) => ({ params: { slug: entry.id.split('/')[1] }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<Ficha lang="en" entry={entry} />

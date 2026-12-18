@@ -1,0 +1,20 @@
+{
+  "name": "portafolio-david-medina",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:smoke": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource/lexend": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
