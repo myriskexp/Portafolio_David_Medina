@@ -1,0 +1,93 @@
+---
+import { segments, families, chartText, TOTAL, type Family } from '../i18n/kmeans-chart';
+import type { Lang } from '../i18n/home';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = chartText[lang];
+const MAX = 25; // eje 0 a 25 %
+const fmt = (n: number) => n.toLocaleString(lang === 'es' ? 'de-DE' : 'en-US');
+const dec = (n: number) => n.toFixed(1).replace('.', lang === 'es' ? ',' : '.');
+const pos = (v: number) => `${(v / MAX) * 100}%`;
+const famKeys = Object.keys(families) as Family[];
+---
+<figure class="kchart" data-kchart>
+  <figcaption>
+    <strong>{t.title}</strong>
+    <span>{t.sub}</span>
+  </figcaption>
+
+  <ul class="legend" aria-label="legend">
+    {famKeys.map((f) => <li class={`f-${f}`}><i></i>{families[f][lang]}</li>)}
+    <li class="hatch-key"><i></i>{t.hatch}</li>
+  </ul>
+
+  <ol class="rows">
+    {segments.map((s) => (
+      <li class={`row f-${s.family}${s.unreadable ? ' unreadable' : ''}`} tabindex="0"
+          data-tip={`${s.name[lang]}\n${fmt(s.n)} ${t.of} (${dec(s.pct)}%; ${t.ci} ${dec(s.lo)}–${dec(s.hi)})\n${s.trait[lang]}`}>
+        <span class="lbl">{s.name[lang]}</span>
+        <span class="track">
+          <span class="bar" style={`width:${pos(s.pct)}`}></span>
+          <span class="ci" style={`left:${pos(s.lo)};width:${pos(s.hi - s.lo)}`}></span>
+        </span>
+        <span class="val">{dec(s.pct)}%</span>
+      </li>
+    ))}
+  </ol>
+
+  <div class="tip" role="status" aria-live="polite" hidden></div>
+  <p class="note">{t.note}</p>
+</figure>
+
+<style>
+  .kchart { --core: #005DAA; --entry: #8C1D82; --spec: #0B7A75; --intense: #52606D;
+    margin: 32px 0; padding: 20px; background: var(--white); border: 1px solid #D9DEE4; border-radius: 8px; position: relative; }
+  figcaption strong { display: block; color: var(--ink); font-size: 1.15rem; line-height: 1.3; }
+  figcaption span { display: block; margin-top: 6px; color: var(--muted); font-size: .92rem; }
+  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 14px 0 6px; font-size: .85rem; color: var(--ink); }
+  .legend li { display: flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 2px; background: currentColor; display: inline-block; }
+  .legend .f-core i { background: var(--core); } .legend .f-entry i { background: var(--entry); }
+  .legend .f-spec i { background: var(--spec); } .legend .f-intense i { background: var(--intense); }
+  .hatch-key i { background: repeating-linear-gradient(45deg, var(--entry) 0 3px, #fff 3px 6px) !important; border: 1px solid var(--entry); }
+  .rows { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+  .row { display: grid; grid-template-columns: minmax(150px, 34%) 1fr 52px; align-items: center; gap: 10px; padding: 4px 6px; border-radius: 6px; outline-offset: 2px; cursor: default; }
+  .row:hover, .row:focus-visible { background: #EEF2F7; }
+  .lbl { font-size: .88rem; line-height: 1.25; color: var(--ink); }
+  .track { position: relative; height: 22px; background: #F4F5F7; border-radius: 3px; }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--c); }
+  .ci { position: absolute; top: 50%; height: 2px; background: #1F2933; transform: translateY(-50%); }
+  .ci::before, .ci::after { content: ''; position: absolute; top: -4px; width: 2px; height: 10px; background: #1F2933; }
+  .ci::before { left: 0; } .ci::after { right: 0; }
+  .val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9rem; text-align: right; }
+  .f-core { --c: var(--core); } .f-entry { --c: var(--entry); } .f-spec { --c: var(--spec); } .f-intense { --c: var(--intense); }
+  .unreadable .bar { background: repeating-linear-gradient(45deg, var(--c) 0 4px, #fff 4px 8px); border: 1.5px solid var(--c); }
+  .tip { position: absolute; z-index: 5; max-width: 320px; background: #1F2933; color: #fff; padding: 10px 12px; border-radius: 6px; font-size: .85rem; line-height: 1.4; white-space: pre-line; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .tip[hidden] { display: none; }
+  .note { margin: 16px 0 0; font-size: .82rem; color: var(--muted); }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr 48px; grid-template-areas: 'l v' 't t'; }
+    .lbl { grid-area: l; } .val { grid-area: v; } .track { grid-area: t; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-kchart]').forEach((root) => {
+    const tip = root.querySelector<HTMLElement>('.tip')!;
+    const show = (row: HTMLElement) => {
+      tip.textContent = row.dataset.tip ?? '';
+      tip.hidden = false;
+      const r = row.getBoundingClientRect(), p = root.getBoundingClientRect();
+      const x = Math.min(Math.max(8, r.left - p.left + r.width * 0.3), p.width - 8 - Math.min(320, p.width - 16));
+      tip.style.left = `${x}px`;
+      tip.style.top = `${r.bottom - p.top + 6}px`;
+    };
+    root.querySelectorAll<HTMLElement>('.row').forEach((row) => {
+      row.addEventListener('mouseenter', () => show(row));
+      row.addEventListener('focus', () => show(row));
+      row.addEventListener('mouseleave', () => (tip.hidden = true));
+      row.addEventListener('blur', () => (tip.hidden = true));
+    });
+  });
+</script>

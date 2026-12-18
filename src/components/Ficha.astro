@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import KmeansChart from './KmeansChart.astro';
 import { routes } from '../i18n/routes';
 import { ui } from '../i18n/projects';
 import type { Lang } from '../i18n/home';
@@ -14,6 +15,14 @@ const title = (entry.body ?? '').split('\n')[0].replace(/^#\s*/, '');
 <Base lang={lang} page="portfolio" title={title}>
   <main class="page ficha">
     <p><a href={`${base}/${routes.portfolio[lang]}`}>{ui[lang].back}</a></p>
-    <article class="prose"><Content /></article>
+    <article class="prose" data-ficha><Content /></article>
+    {entry.id.endsWith('kmeans-candidatos') && <div data-chart-slot><KmeansChart lang={lang} /></div>}
   </main>
 </Base>
+
+<script>
+  /* Sin JavaScript el gráfico queda al final de la ficha; con JavaScript sube bajo el título-insight. */
+  const slot = document.querySelector('[data-chart-slot]');
+  const h1 = document.querySelector('[data-ficha] h1');
+  if (slot && h1) h1.after(...Array.from(slot.childNodes));
+</script>
