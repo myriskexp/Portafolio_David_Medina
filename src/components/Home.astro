@@ -49,10 +49,27 @@ const more = {
   </main>
 </Base>
 
+<script>
+  // Scrollspy: the menu marks the section being read. One check per animation frame.
+  const links = [...document.querySelectorAll('.main-nav a[href^="#"]')];
+  const ids = links.map((a) => a.getAttribute('href').slice(1));
+  const targets = ids.map((id) => (id === 'top' ? null : document.getElementById(id)));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.4;
+    let active = 0;
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= line) active = i; });
+    links.forEach((a, i) => { if (i === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+</script>
+
 <style>
   .home-section { max-width: 1100px; margin: 0 auto; padding: 80px clamp(16px, 6vw, 80px); scroll-margin-top: 76px; }
   .home-section.alt { padding-top: 40px; }
   .home-section h2 { color: var(--blue); font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
-  .thesis { font-size: 1.2rem; font-weight: 600; color: var(--ink); border-left: 4px solid var(--orange); padding-left: 14px; max-width: 62ch; margin: 16px 0 0; }
+  .thesis { font-size: 1.2rem; font-weight: 600; color: var(--ink); max-width: 62ch; margin: 16px 0 0; }
   .more { display: inline-block; margin-top: 24px; padding: 12px 0; font-weight: 600; }
 </style>

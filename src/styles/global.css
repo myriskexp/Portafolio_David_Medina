@@ -68,7 +68,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 }
 .intro h1 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); line-height: 1.15; color: var(--blue); font-weight: 700; max-width: 22ch; }
 .intro p { margin-top: 16px; max-width: 60ch; font-size: 1.1rem; }
-.intro .lead { border-left: 4px solid var(--orange); padding-left: 14px; font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--ink); }
+.intro .lead { font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--ink); }
 .intro .hint { margin-top: 28px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .todo { background: #FFF3E6; border-left: 4px solid var(--orange); padding: 6px 10px; display: inline-block; }
 
