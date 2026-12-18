@@ -15,7 +15,7 @@ const text = {
   <h2 id="video-h">{text.heading}</h2>
   <div class="frame" data-id={VIDEO_ID} data-title={text.title}>
     <button type="button" class="play" aria-label={`${text.play}. ${text.title}`}>
-      <img class="thumb" src={`${base}/video-miniatura.webp`} alt="" width="1024" height="576" loading="lazy" decoding="async" />
+      <img class="thumb" src={`${base}/video-miniatura.webp`} alt="" width="1024" height="576" decoding="async" />
       <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
       <span class="label" aria-hidden="true">{text.play}</span>
     </button>
