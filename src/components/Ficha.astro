@@ -14,7 +14,7 @@ const { Content } = await render(entry);
 const title = (entry.body ?? '').split('\n')[0].replace(/^#\s*/, '');
 ---
 <Base lang={lang} page="portfolio" title={title}>
-  <main class="page ficha">
+  <main id="contenido" class="page ficha">
     <p><a href={`${base}/${routes.portfolio[lang]}`}>{ui[lang].back}</a></p>
     <article class="prose" data-ficha><Content /></article>
     {entry.id.endsWith('kmeans-candidatos') && <div data-chart-slot><KmeansChart lang={lang} /></div>}

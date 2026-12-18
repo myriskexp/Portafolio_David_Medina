@@ -60,7 +60,7 @@ const parts = t.parts.map((p, i) => ({ ...p, ...geo[i], n: i + 1 }));
 <style>
   .sequence { height: 300vh; position: relative; }
   /* El encabezado fijo mide ~68px: el escenario se ajusta al espacio bajo él para que ninguna etiqueta quede cortada. */
-  .sticky { --hdr: 68px; position: sticky; top: 0; height: 100vh; padding-top: var(--hdr); box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .sticky { --hdr: 76px; position: sticky; top: 0; height: 100vh; padding-top: var(--hdr); box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .stage { position: relative; width: min(100vw, calc((100vh - var(--hdr)) * 16 / 9)); aspect-ratio: 16 / 9; container-type: inline-size; }
   canvas {
     position: absolute; inset: 0; width: 100%; height: 100%; display: block;

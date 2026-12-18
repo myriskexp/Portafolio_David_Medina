@@ -19,7 +19,7 @@ const more = {
 }[lang];
 ---
 <Base lang={lang}>
-  <main>
+  <main id="contenido">
     <section class="intro">
       <h1>{t.sub}</h1>
       <p class="hint">{t.hint}</p>
@@ -27,12 +27,12 @@ const more = {
 
     <Compass lang={lang} />
 
-    <Video lang={lang} />
-
     <section class="after">
       <h2>{t.after}</h2>
       <p class="lead">{t.afterText}</p>
     </section>
+
+    <Video lang={lang} />
 
     <section class="home-section" id="sobre-mi" aria-labelledby="home-about">
       <h2 id="home-about">{n.about}</h2>
@@ -50,9 +50,9 @@ const more = {
 </Base>
 
 <style>
-  .home-section { max-width: 1100px; margin: 0 auto; padding: 80px clamp(16px, 6vw, 80px); scroll-margin-top: 68px; }
+  .home-section { max-width: 1100px; margin: 0 auto; padding: 80px clamp(16px, 6vw, 80px); scroll-margin-top: 76px; }
   .home-section.alt { padding-top: 40px; }
   .home-section h2 { color: var(--blue); font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
   .thesis { font-size: 1.2rem; font-weight: 600; color: var(--ink); border-left: 4px solid var(--orange); padding-left: 14px; max-width: 62ch; margin: 16px 0 0; }
-  .more { display: inline-block; margin-top: 32px; font-weight: 600; }
+  .more { display: inline-block; margin-top: 24px; padding: 12px 0; font-weight: 600; }
 </style>

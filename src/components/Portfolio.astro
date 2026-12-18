@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const t = pageText[lang].portfolio;
 ---
 <Base lang={lang} page="portfolio" title={t.title}>
-  <main class="page">
+  <main id="contenido" class="page">
     <h1>{t.title}</h1>
     <p class="thesis">{ui[lang].thesis}</p>
     <p class="intro-text">{ui[lang].portfolioIntro}</p>

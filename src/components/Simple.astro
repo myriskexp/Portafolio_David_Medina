@@ -8,7 +8,7 @@ const { lang, page } = Astro.props;
 const t = pageText[lang][page];
 ---
 <Base lang={lang} page={page as PageKey} title={t.title}>
-  <main class="page">
+  <main id="contenido" class="page">
     <h1>{t.title}</h1>
     <p><span class="todo">{t.todo}</span></p>
   </main>

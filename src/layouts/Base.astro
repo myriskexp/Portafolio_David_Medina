@@ -24,13 +24,23 @@ const other = t.otherLang;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? t.sub} />
     <title>{title ? `${title} · ${t.siteTitle}` : t.title}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.siteTitle} />
+    <meta property="og:title" content={title ? `${title} · ${t.siteTitle}` : t.title} />
+    <meta property="og:description" content={description ?? t.sub} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+    <meta property="og:image" content={new URL(`${base}/david-medina.webp`, Astro.site).href} />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href={`${base}/logo.png`} />
     <link rel="alternate" hreflang={other.code} href={href(page, other.code)} />
   </head>
   <body id="top">
+    <a class="skip" href="#contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
     <header class="site-header">
       <a href={href('home', lang)} class="logo-link">
-        <img src={`${base}/logo.png`} alt={t.siteTitle} width="700" height="263" />
+        <img src={`${base}/logo-header.webp`} alt={t.siteTitle} width="202" height="76" />
       </a>
       <nav class="main-nav" aria-label={n.menu}>
         <a href={page === 'home' ? '#top' : href('home', lang)} aria-current={page === 'home' ? 'page' : undefined}>{n.home}</a>
