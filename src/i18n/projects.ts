@@ -5,15 +5,21 @@ type L<T> = Record<Lang, T>;
 /* Agrupación por producto definida por David (17-dic-2026).
    El slug es el nombre del archivo en content/{es,en}/. */
 /* Con slug: ficha propia en content/. Con href: solo enlace externo, sin ficha. */
-export interface Project { slug: string; name: L<string>; href?: string }
+export interface Project { slug: string; name: L<string>; href?: string; title?: L<string> }
+
+/* Etiqueta de las tarjetas de solo enlace (estudios con datos públicos de internet). */
+export const studyLabel: L<string> = {
+  es: 'Market Intelligence · estudio de ejemplo con datos públicos de internet',
+  en: 'Market Intelligence · example study with public data from the internet',
+};
 
 /* Resumen de una línea de cada ficha, redactado con myrisk-storytelling (sin cifras nuevas ni redondeos).
    Clave: "<idioma>/<slug>". */
 export const summaries: Record<string, string> = {
-  'es/estudio-celulares': 'Estudio de mercado de ejemplo, Market Intelligence.',
-  'es/analisis-competitivo-smartphones': 'Estudio de mercado de ejemplo, Market Intelligence.',
-  'en/estudio-celulares': 'Example market study, Market Intelligence.',
-  'en/analisis-competitivo-smartphones': 'Example market study, Market Intelligence.',
+  'es/estudio-celulares': 'Cuota global 2025 y tamaño del mercado en Colombia, con las fuentes declaradas en el estudio.',
+  'es/analisis-competitivo-smartphones': 'Panel interactivo que cruza precio, segmento y competidores; fuentes y supuestos se declaran en el sitio.',
+  'en/estudio-celulares': '2025 global share and the size of the Colombian market, with the sources stated in the study.',
+  'en/analisis-competitivo-smartphones': 'Interactive dashboard crossing price, segment and competitors; sources and assumptions are stated on the site.',
   'es/pet-shops': 'En Colombia las cuatro mayores cadenas suman entre 7% y 9% del gasto en mascotas; la ventaja está en la recompra recurrente, no en el número de tiendas ni en el precio.',
   'es/medicamentos': 'Caso ilustrativo. Licitar y aprobar en paralelo sube de 26% a 69% la probabilidad de terminar en 100 días, pero baja de 38% a 5% la de mantenerse en $20.000: hay que decidir qué meta flexibilizar.',
   'es/kmeans-candidatos': 'Los 10.348 candidatos forman 8 segmentos útiles para dirigir vacantes, pero 2.108 (20,4%) no se pueden leer porque dejaron vacía la experiencia: primero corregir el formulario.',
@@ -41,11 +47,19 @@ export const groups: Group[] = [
       {
         slug: 'estudio-celulares',
         name: { es: 'Estudio de mercado de celulares', en: 'Mobile phone market study' },
+        title: {
+          es: 'Estudio de mercado de celulares: quién domina el mercado global y qué tan grande es el colombiano',
+          en: 'Smartphone market study: who leads the global market and how big the Colombian one is',
+        },
         href: 'https://myriskexp.github.io/estudiomercado_TelefonosCelulares/',
       },
       {
         slug: 'analisis-competitivo-smartphones',
         name: { es: 'Análisis competitivo de smartphones', en: 'Smartphone competitive analysis' },
+        title: {
+          es: 'Según el análisis competitivo, el mercado de smartphones tiene tres espacios sin competencia directa',
+          en: 'According to the competitive analysis, the smartphone market has three spaces with no direct competition',
+        },
         href: 'https://myriskexp.github.io/ZTE_Analisis_Competitivo_Dashboard/',
       },
     ],

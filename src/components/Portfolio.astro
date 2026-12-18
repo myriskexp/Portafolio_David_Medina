@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { routes, pageText } from '../i18n/routes';
-import { groups, ui, summaries } from '../i18n/projects';
+import { groups, ui, summaries, studyLabel } from '../i18n/projects';
 import type { Lang } from '../i18n/home';
 
 interface Props { lang: Lang }
@@ -26,7 +26,10 @@ const t = pageText[lang].portfolio;
           {g.projects.map((p) => (
             <article class="card">
               {p.href ? (
-                <h3>{p.name[lang]}</h3>
+                <>
+                  <span class="kicker">{studyLabel[lang]}</span>
+                  <h3>{p.title ? p.title[lang] : p.name[lang]}</h3>
+                </>
               ) : (
                 <>
                   <span class="kicker">{p.name[lang]}</span>
