@@ -23,6 +23,8 @@ const PAGES = [
   { lang: 'en', path: 'en/portfolio/', name: 'portfolio EN', other: 'es/portafolio/' },
   { lang: 'es', path: 'es/portafolio/kmeans-candidatos/', name: 'ficha k-means ES' },
   { lang: 'es', path: 'es/portafolio/medicamentos/', name: 'ficha medicamentos ES' },
+  { lang: 'es', path: 'es/portafolio/estudio-celulares/', name: 'ficha celulares ES' },
+  { lang: 'en', path: 'en/portfolio/analisis-competitivo-smartphones/', name: 'ficha competitive EN' },
 ];
 const VIEWPORTS = [
   { name: 'desktop', width: 1280, height: 800 },

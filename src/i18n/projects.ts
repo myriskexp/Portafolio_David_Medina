@@ -17,10 +17,10 @@ export const studyLabel: L<string> = {
 /* Resumen de una línea de cada ficha, redactado con myrisk-storytelling (sin cifras nuevas ni redondeos).
    Clave: "<idioma>/<slug>". */
 export const summaries: Record<string, string> = {
-  'es/estudio-celulares': 'Cuota global 2025 y tamaño del mercado en Colombia, con las fuentes declaradas en el estudio.',
-  'es/analisis-competitivo-smartphones': 'Panel interactivo que cruza precio, segmento y competidores; fuentes y supuestos se declaran en el sitio.',
-  'en/estudio-celulares': '2025 global share and the size of the Colombian market, with the sources stated in the study.',
-  'en/analisis-competitivo-smartphones': 'Interactive dashboard crossing price, segment and competitors; sources and assumptions are stated on the site.',
+  'es/estudio-celulares': 'Informa si un fabricante sin presencia en Colombia debe entrar al mercado de celulares y por dónde.',
+  'es/analisis-competitivo-smartphones': 'Informa cómo debería entrar al mercado colombiano de smartphones un fabricante sin canal local.',
+  'en/estudio-celulares': 'Informs whether a manufacturer with no presence in Colombia should enter the smartphone market, and where.',
+  'en/analisis-competitivo-smartphones': 'Informs how a manufacturer with no local channel should enter the Colombian smartphone market.',
   'es/pet-shops': 'Informa dónde y cómo entrar a la venta minorista de mascotas, o en qué invertir si ya se está dentro.',
   'es/medicamentos': 'Caso ilustrativo. Licitar y aprobar en paralelo sube de 26% a 69% la probabilidad de terminar en 100 días, pero baja de 38% a 5% la de mantenerse en $20.000: hay que decidir qué meta flexibilizar.',
   'es/kmeans-candidatos': 'Los 10.348 candidatos forman 8 segmentos útiles para dirigir vacantes, pero 2.108 (20,4%) no se pueden leer porque dejaron vacía la experiencia: primero corregir el formulario.',
@@ -43,26 +43,8 @@ export const groups: Group[] = [
     name: { es: 'Market Intelligence', en: 'Market Intelligence' },
     projects: [
       { slug: 'pet-shops', name: { es: 'Pet shops', en: 'Pet shops' }, study: 'https://myriskexp.github.io/Pet_Shop_market/' },
-      /* Solo enlace, sin ficha. David confirmó (17-dic-2026) que la etiqueta CONFIDENCIAL y el nombre ZTE
-         no importan: los estudios se hicieron con datos de internet. */
-      {
-        slug: 'estudio-celulares',
-        name: { es: 'Estudio de mercado de celulares', en: 'Mobile phone market study' },
-        title: {
-          es: 'Estudio de mercado de celulares: quién domina el mercado global y qué tan grande es el colombiano',
-          en: 'Smartphone market study: who leads the global market and how big the Colombian one is',
-        },
-        href: 'https://myriskexp.github.io/estudiomercado_TelefonosCelulares/',
-      },
-      {
-        slug: 'analisis-competitivo-smartphones',
-        name: { es: 'Análisis competitivo de smartphones', en: 'Smartphone competitive analysis' },
-        title: {
-          es: 'Según el análisis competitivo, el mercado de smartphones tiene tres espacios sin competencia directa',
-          en: 'According to the competitive analysis, the smartphone market has three spaces with no direct competition',
-        },
-        href: 'https://myriskexp.github.io/ZTE_Analisis_Competitivo_Dashboard/',
-      },
+      { slug: 'estudio-celulares', name: { es: 'Estudio de mercado de celulares', en: 'Mobile phone market study' }, study: 'https://myriskexp.github.io/estudiomercado_TelefonosCelulares/' },
+      { slug: 'analisis-competitivo-smartphones', name: { es: 'Análisis competitivo de smartphones', en: 'Smartphone competitive analysis' }, study: 'https://myriskexp.github.io/ZTE_Analisis_Competitivo_Dashboard/' },
     ],
   },
   {
