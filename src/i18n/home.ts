@@ -12,7 +12,6 @@ export interface HomeText {
   compassLabel: string;
   after: string;
   afterText: string; // aprobado por David
-  bridge: string;
   otherLang: { code: Lang; label: string };
   parts: PartText[];
 }
@@ -29,7 +28,6 @@ export const home: Record<Lang, HomeText> = {
     compassLabel: 'Brújula náutica que se desarma en siete componentes',
     after: 'Cada pieza es una condición que una buena decisión cumple.',
     afterText: 'Decidir con riesgos analizados y datos claros antes de decidir: una brújula en medio de la incertidumbre.',
-    bridge: 'Estas piezas se ven aplicadas en los casos del portafolio: el umbral y las opciones en Medicamentos, la incertidumbre en K-means y SpaceX.',
     otherLang: { code: 'en', label: 'EN' },
     parts: [
       { name: 'Cumplimiento', text: 'Las reservas de contingencia y los controles dejan constancia de que el riesgo se gestionó y se puede auditar.' },
@@ -51,7 +49,6 @@ export const home: Record<Lang, HomeText> = {
     compassLabel: 'Marine compass that comes apart into seven components',
     after: 'Each part is a condition a good decision meets.',
     afterText: 'Decide with analyzed risks and clear data before you decide: a compass in the midst of uncertainty.', // EN aprobado por David (17-dic-2026)
-    bridge: 'These parts show up in the portfolio cases: threshold and options in Medicines, uncertainty in K-means and SpaceX.',
     otherLang: { code: 'es', label: 'ES' },
     parts: [
       { name: 'Compliance', text: 'Contingency reserves and controls show the risk was managed and can be audited.' },
