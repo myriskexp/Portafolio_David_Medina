@@ -13,9 +13,10 @@ const text = {
 <section class="video" aria-labelledby="video-h">
   <h2 id="video-h">{text.heading}</h2>
   <div class="frame" data-id={VIDEO_ID} data-title={text.title}>
-    <button type="button" class="play">
-      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
-      <span>{text.play}</span>
+    <button type="button" class="play" aria-label={`${text.play}. ${text.title}`}>
+      <span class="title" aria-hidden="true">{text.title}</span>
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      <span class="label" aria-hidden="true">{text.play}</span>
     </button>
   </div>
   <p class="note">{text.note}</p>
@@ -24,16 +25,19 @@ const text = {
 <style>
   .video { max-width: 900px; margin: 0 auto; padding: 72px clamp(16px, 6vw, 40px); text-align: center; }
   h2 { color: var(--blue); font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 24px; }
-  .frame { position: relative; aspect-ratio: 16 / 9; background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .frame { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(160deg, var(--bg) 0%, var(--white) 100%); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .play {
     position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; gap: 12px;
     align-items: center; justify-content: center; border: 0; background: transparent;
-    color: var(--blue); font: 600 1.1rem system-ui; cursor: pointer;
+    color: var(--blue); font: 600 1.1rem system-ui; cursor: pointer; padding: 16px;
   }
+  .play .title { font-family: var(--font-head, inherit); font-size: clamp(1.1rem, 2.6vw, 1.6rem); color: var(--ink); max-width: 28ch; line-height: 1.25; }
+  .play .label { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .play:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; }
   .play .icon { transition: transform .12s ease-out; }
   .play:active .icon { transform: scale(.97); }
-  .icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--orange); color: var(--ink); }
+  .icon { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; box-shadow: 0 2px 10px rgba(31, 41, 51, .18); background: var(--orange); color: var(--ink); }
   .note { margin-top: 10px; font-size: .85rem; color: var(--muted); }
 </style>
 
