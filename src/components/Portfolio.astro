@@ -40,6 +40,7 @@ const t = pageText[lang].portfolio;
               {p.href
                 ? <a href={p.href} target="_blank" rel="noopener noreferrer">{ui[lang].open}</a>
                 : <a href={`${base}/${routes.portfolio[lang]}${p.slug}/`}>{ui[lang].read}</a>}
+              {p.study && <a href={p.study} target="_blank" rel="noopener noreferrer">{ui[lang].open}</a>}
             </article>
           ))}
         </div>

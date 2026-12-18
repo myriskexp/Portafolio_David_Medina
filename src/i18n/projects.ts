@@ -5,7 +5,8 @@ type L<T> = Record<Lang, T>;
 /* Agrupación por producto definida por David (17-dic-2026).
    El slug es el nombre del archivo en content/{es,en}/. */
 /* Con slug: ficha propia en content/. Con href: solo enlace externo, sin ficha. */
-export interface Project { slug: string; name: L<string>; href?: string; title?: L<string> }
+/* study: además de la ficha, enlace al estudio publicado (aplicación con sus gráficas). */
+export interface Project { slug: string; name: L<string>; href?: string; title?: L<string>; study?: string }
 
 /* Etiqueta de las tarjetas de solo enlace (estudios con datos públicos de internet). */
 export const studyLabel: L<string> = {
@@ -41,7 +42,7 @@ export const groups: Group[] = [
     id: 'market-intelligence',
     name: { es: 'Market Intelligence', en: 'Market Intelligence' },
     projects: [
-      { slug: 'pet-shops', name: { es: 'Pet shops', en: 'Pet shops' } },
+      { slug: 'pet-shops', name: { es: 'Pet shops', en: 'Pet shops' }, study: 'https://myriskexp.github.io/Pet_Shop_market/' },
       /* Solo enlace, sin ficha. David confirmó (17-dic-2026) que la etiqueta CONFIDENCIAL y el nombre ZTE
          no importan: los estudios se hicieron con datos de internet. */
       {
