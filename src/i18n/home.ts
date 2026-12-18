@@ -11,7 +11,7 @@ export interface HomeText {
   hint: string;
   compassLabel: string;
   after: string;
-  afterText: string; // marcador: pendiente de aprobación
+  afterText: string; // aprobado por David
   otherLang: { code: Lang; label: string };
   parts: PartText[];
 }
@@ -23,11 +23,11 @@ export const home: Record<Lang, HomeText> = {
     title: 'David Medina · Portafolio',
     siteTitle: 'David Medina',
     hero: 'Decisiones de riesgo con evidencia, explicadas para quien decide.',
-    sub: 'Un riesgo que no se cuantifica es una opinión, y una opinión no se puede planificar ni presupuestar.',
+    sub: 'Datos que aclaran, análisis que orienta, criterio para decidir bajo incertidumbre.',
     hint: 'Desplázate para abrir la brújula',
     compassLabel: 'Brújula náutica que se desarma en siete componentes',
     after: 'Cada pieza es una pregunta que una buena decisión responde.',
-    afterText: '[Texto de transición pendiente de aprobación]',
+    afterText: 'Un riesgo que no se cuantifica es una opinión, y una opinión no se puede planificar ni presupuestar.',
     otherLang: { code: 'en', label: 'EN' },
     parts: [
       { name: 'Cumplimiento', text: 'El 10 % del esfuerzo: un registro mínimo, rápido y limpio.' },
@@ -44,11 +44,11 @@ export const home: Record<Lang, HomeText> = {
     title: 'David Medina · Portfolio',
     siteTitle: 'David Medina',
     hero: 'Risk decisions backed by evidence, explained for the people who decide.',
-    sub: "A risk that isn't quantified is an opinion, and an opinion can't be planned or budgeted.", // traducción aprobada por David (17-dic-2026)
+    sub: 'Data that clarifies, analysis that guides, judgement for decisions under uncertainty.', // frase de su LinkedIn, exacta
     hint: 'Scroll to open the compass',
     compassLabel: 'Marine compass that comes apart into seven components',
     after: 'Each part is a question a good decision answers.',
-    afterText: '[Transition text pending approval]',
+    afterText: "A risk that isn't quantified is an opinion, and an opinion can't be planned or budgeted.", // traducción aprobada por David (17-dic-2026)
     otherLang: { code: 'es', label: 'ES' },
     parts: [
       { name: 'Compliance', text: '10% of the effort: a minimal, quick, clean record.' },
