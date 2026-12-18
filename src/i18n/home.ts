@@ -22,7 +22,7 @@ export const home: Record<Lang, HomeText> = {
     htmlLang: 'es',
     title: 'David Medina · Portafolio',
     siteTitle: 'David Medina',
-    hero: 'Decisiones de riesgo con evidencia, explicadas para quien decide.',
+    hero: 'Riesgos medidos para decidir mejor',
     sub: 'Datos que aclaran, análisis que orienta, criterio para decidir bajo incertidumbre.',
     hint: 'Desplázate para abrir la brújula',
     compassLabel: 'Brújula náutica que se desarma en siete componentes',
@@ -43,7 +43,7 @@ export const home: Record<Lang, HomeText> = {
     htmlLang: 'en',
     title: 'David Medina · Portfolio',
     siteTitle: 'David Medina',
-    hero: 'Risk decisions backed by evidence, explained for the people who decide.',
+    hero: 'Measured risk for better decisions',
     sub: 'Data that clarifies, analysis that guides, judgement for decisions under uncertainty.', // frase de su LinkedIn, exacta
     hint: 'Scroll to open the compass',
     compassLabel: 'Marine compass that comes apart into seven components',
