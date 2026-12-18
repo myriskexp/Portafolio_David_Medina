@@ -14,8 +14,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </div>
 
 <style>
-  .grid { display: grid; grid-template-columns: 320px 1fr; gap: 32px; align-items: start; margin-top: 24px; }
-  img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #D9DEE4; }
+  .grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 24px; }
+  img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
   p { max-width: 62ch; margin-top: 0; }
-  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } img { max-width: 260px; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } img { max-width: 260px; } }
 </style>

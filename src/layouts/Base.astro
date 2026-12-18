@@ -9,8 +9,8 @@ import '../styles/global.css';
 import { home, type Lang } from '../i18n/home';
 import { routes, nav, type PageKey } from '../i18n/routes';
 
-interface Props { lang: Lang; page?: PageKey; title?: string }
-const { lang, page = 'home', title } = Astro.props;
+interface Props { lang: Lang; page?: PageKey; title?: string; description?: string }
+const { lang, page = 'home', title, description } = Astro.props;
 const t = home[lang];
 const n = nav[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -22,16 +22,18 @@ const other = t.otherLang;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description ?? t.sub} />
     <title>{title ? `${title} · ${t.siteTitle}` : t.title}</title>
     <link rel="icon" href={`${base}/logo.png`} />
     <link rel="alternate" hreflang={other.code} href={href(page, other.code)} />
   </head>
-  <body>
+  <body id="top">
     <header class="site-header">
       <a href={href('home', lang)} class="logo-link">
         <img src={`${base}/logo.png`} alt={t.siteTitle} width="700" height="263" />
       </a>
       <nav class="main-nav" aria-label={n.menu}>
+        <a href={page === 'home' ? '#top' : href('home', lang)} aria-current={page === 'home' ? 'page' : undefined}>{n.home}</a>
         <a href={page === 'home' ? '#sobre-mi' : href('about', lang)} aria-current={page === 'about' ? 'page' : undefined}>{n.about}</a>
         <a href={page === 'home' ? '#portafolio' : href('portfolio', lang)} aria-current={page === 'portfolio' ? 'page' : undefined}>{n.portfolio}</a>
       </nav>

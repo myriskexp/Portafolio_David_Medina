@@ -25,7 +25,7 @@ export const summaries: Record<string, string> = {
   'es/medicamentos': 'Caso ilustrativo. Licitar y aprobar en paralelo sube de 26% a 69% la probabilidad de terminar en 100 días, pero baja de 38% a 5% la de mantenerse en $20.000: hay que decidir qué meta flexibilizar.',
   'es/kmeans-candidatos': 'Los 10.348 candidatos forman 8 segmentos útiles para dirigir vacantes, pero 2.108 (20,4%) no se pueden leer porque dejaron vacía la experiencia: primero corregir el formulario.',
   'es/capstone-falcon9': 'De 90 lanzamientos, 60 aterrizaron con éxito (66,7%; intervalo 95%: 56% a 75%); un modelo que acierta 17 de 18 no basta para decidir con una muestra tan pequeña.',
-  'es/support-triage-agent': 'En 24 mensajes inventados, Haiku, Sonnet y Opus acertaron la categoría entre 87,5% y 91,7% de las llamadas (siempre "billing" daría 45,8%) y sus intervalos se traslapan: no hay evidencia de que uno sea mejor.',
+  'es/support-triage-agent': 'En 24 mensajes inventados, Haiku, Sonnet y Opus acertaron la categoría entre 87,5% y 91,7% de las llamadas (siempre “billing” daría 45,8%) y sus intervalos se traslapan: no hay evidencia de que uno sea mejor.',
   'es/expense-tracker': 'Una app de gastos sin servidor: los datos nunca salen del navegador. La construyó una IA (Claude) bajo mi dirección y revisión; es una demo, no un producto.',
 
   'en/pet-shops': 'Informs where and how to enter pet retail, or what to invest in if already in it.',

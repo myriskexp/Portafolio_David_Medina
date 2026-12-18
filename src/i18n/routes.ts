@@ -9,9 +9,9 @@ export const routes: Record<PageKey, Record<Lang, string>> = {
   portfolio: { es: 'es/portafolio/', en: 'en/portfolio/' },
 };
 
-export const nav: Record<Lang, { about: string; portfolio: string; menu: string }> = {
-  es: { about: 'Sobre mí', portfolio: 'Portafolio', menu: 'Navegación principal' },
-  en: { about: 'About me', portfolio: 'Portfolio', menu: 'Main navigation' },
+export const nav: Record<Lang, { home: string; about: string; portfolio: string; menu: string }> = {
+  es: { home: 'Inicio', about: 'Sobre mí', portfolio: 'Portafolio', menu: 'Navegación principal' },
+  en: { home: 'Home', about: 'About me', portfolio: 'Portfolio', menu: 'Main navigation' },
 };
 
 export const pageText: Record<Lang, Record<'about' | 'portfolio', { title: string; todo: string }>> = {
