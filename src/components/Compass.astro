@@ -11,13 +11,14 @@ const FRAMES = 97;
 /* Geometría en el cuadro de 1280x720 (mismo orden que t.parts).
    ax, ay: punto de la pieza · ly: altura de la etiqueta · at: progreso de scroll en que aparece. */
 const geo = [
-  { side: 'left',  ax: 590, ay: 95,  ly: 95,  at: 0.50 }, // Cumplimiento: tapa
-  { side: 'right', ax: 700, ay: 225, ly: 215, at: 0.56 }, // Salida: domo
-  { side: 'left',  ax: 590, ay: 335, ly: 300, at: 0.62 }, // Umbral: rosa con grados
-  { side: 'right', ax: 680, ay: 385, ly: 360, at: 0.68 }, // Incertidumbres: núcleo con aguja
-  { side: 'left',  ax: 440, ay: 432, ly: 440, at: 0.74 }, // Método: perillas de ajuste
-  { side: 'right', ax: 720, ay: 560, ly: 540, at: 0.80 }, // Opciones: anillo del cardán
-  { side: 'left',  ax: 545, ay: 650, ly: 640, at: 0.86 }, // Decisión: soporte en U
+  { side: 'left',  ax: 590, ay: 95,  ly: 95,  at: 0.50 }, // 1 Clasificar: tapa
+  { side: 'right', ax: 700, ay: 225, ly: 215, at: 0.55 }, // 2 Recordar: domo
+  { side: 'left',  ax: 560, ay: 282, ly: 290, at: 0.61 }, // 3 Definir: junta bajo el domo
+  { side: 'right', ax: 680, ay: 335, ly: 360, at: 0.66 }, // 4 Marcar el límite: rosa con grados
+  { side: 'left',  ax: 600, ay: 385, ly: 440, at: 0.72 }, // 5 Estimar: núcleo con aguja
+  { side: 'right', ax: 850, ay: 432, ly: 480, at: 0.77 }, // 6 Trazar rutas: perilla de ajuste
+  { side: 'left',  ax: 560, ay: 560, ly: 580, at: 0.83 }, // 7 Medir lo que vale: anillo del cardán
+  { side: 'right', ax: 745, ay: 620, ly: 625, at: 0.88 }, // 8 Comunicar: soporte en U
 ];
 const parts = t.parts.map((p, i) => ({ ...p, ...geo[i], n: i + 1 }));
 ---
@@ -39,6 +40,7 @@ const parts = t.parts.map((p, i) => ({ ...p, ...geo[i], n: i + 1 }));
       {parts.map((p) => (
         <div class={`label ${p.side}`} data-part={p.n} style={`top:${(p.ly / 720) * 100}%`}>
           <h2><span>{p.n}</span>{p.name}</h2>
+          <small>{p.tag}</small>
           <p>{p.text}</p>
         </div>
       ))}
@@ -78,6 +80,7 @@ const parts = t.parts.map((p, i) => ({ ...p, ...geo[i], n: i + 1 }));
   .label.right { right: 3%; text-align: left; }
   .label h2 { color: var(--blue); font-size: clamp(13px, 1.7cqw, 22px); line-height: 1.2; }
   .label h2 span { color: var(--purple); margin-right: .4em; }
+  .label small { display: block; color: var(--muted); font-size: clamp(10px, 1.05cqw, 13px); letter-spacing: .04em; text-transform: uppercase; margin-top: 2px; }
   .label p { font-size: clamp(11.5px, 1.25cqw, 16px); margin-top: 2px; }
 
   .pin, .legend { display: none; }
